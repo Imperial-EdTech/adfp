@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { portalCard, StatusBadge } from "@/components/portal/ui";
-import { ROLE_LABELS, STATUS_LABELS } from "@/domain/permissions";
-import { nextStep, STATUSES } from "@/domain/status";
+import { ROLE_LABELS, STATUS_LABELS, visibleStatuses } from "@/domain/permissions";
+import { nextStep } from "@/domain/status";
 import { requireStaff } from "@/server/auth/session";
 import { listQueue } from "@/server/services/portal";
 
@@ -59,7 +59,7 @@ export default async function PortalHome({ searchParams }: Props) {
           All applications by status
         </h2>
         <dl className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {STATUSES.map((s) => (
+          {visibleStatuses(session.role).map((s) => (
             <div key={s} className={portalCard}>
               <dt className="text-sm text-brand-muted">{STATUS_LABELS[s]}</dt>
               <dd className="text-3xl font-extrabold text-brand-ink">{count(s)}</dd>

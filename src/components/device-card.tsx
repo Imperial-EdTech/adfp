@@ -20,8 +20,8 @@ export function DeviceCard({ device }: { device: Device }) {
   const highlights = device.specs.slice(0, 3).map((s) => s.value);
   const href = `/devices/${device.id}`;
   return (
-    <article className="group lift flex flex-col overflow-hidden rounded-3xl border border-brand-line bg-white">
-      <Link href={href} aria-label={`View ${device.name}`} className="relative block">
+    <article className="group lift card-soft flex flex-col overflow-hidden rounded-3xl border border-brand-line bg-white">
+      <Link href={href} aria-label={`View ${device.name}`} className="zoom-img relative block overflow-hidden">
         <DeviceImage device={device} heightClass="h-48" />
         <span className="absolute right-3 top-3">
           <StockBadge stock={device.price.stock} />
@@ -44,29 +44,32 @@ export function DeviceCard({ device }: { device: Device }) {
         <div className="mt-auto pt-4">
           {monthly ? (
             <>
-              <p className="text-2xl font-extrabold text-brand-indigo">
-                {formatNaira(monthly[24])}
-                <span className="text-sm font-semibold text-brand-muted"> / month</span>
-              </p>
-              <p className="text-xs text-brand-muted">
-                over 24 months
-                {device.price.priceNaira > 0 && (
-                  <>
-                    {" · cash "}
+              {device.price.priceNaira > 0 && (
+                <p className="flex items-baseline justify-between border-t border-brand-line pt-3 text-sm">
+                  <span className="text-brand-muted">Full price</span>
+                  <span className="font-bold text-brand-ink">
                     {device.price.wasPriceNaira && device.price.wasPriceNaira > device.price.priceNaira && (
-                      <s className="mr-1">{formatNaira(device.price.wasPriceNaira)}</s>
+                      <s className="mr-1.5 font-medium text-brand-muted">{formatNaira(device.price.wasPriceNaira)}</s>
                     )}
                     {formatNaira(device.price.priceNaira)}
-                  </>
-                )}
-              </p>
+                  </span>
+                </p>
+              )}
+              <div className="mt-2 rounded-2xl bg-brand-lilac px-4 py-3">
+                <p className="text-xs font-bold uppercase tracking-wide text-brand-indigo/70">Or pay monthly</p>
+                <p className="text-2xl font-extrabold text-brand-indigo">
+                  {formatNaira(monthly[24])}
+                  <span className="text-sm font-semibold text-brand-muted"> /month</span>
+                </p>
+                <p className="text-xs text-brand-muted">for 24 months</p>
+              </div>
             </>
           ) : (
             <p className="text-sm font-bold text-brand-body">{device.price.availabilityNote ?? "Price coming soon"}</p>
           )}
           <Link
             href={href}
-            className="mt-4 block rounded-full bg-brand-indigo px-5 py-2.5 text-center text-sm font-extrabold text-white transition hover:bg-brand-indigo-dark active:scale-95"
+            className="btn btn-indigo mt-4 block rounded-full bg-brand-indigo px-5 py-2.5 text-center text-sm font-extrabold text-white hover:bg-brand-indigo-dark active:scale-95"
           >
             View device
           </Link>

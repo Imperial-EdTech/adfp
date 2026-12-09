@@ -101,7 +101,7 @@ export default async function AdminOverviewPage() {
                   {accounts.recent.map((a) => (
                     <tr key={a.id} className="border-t border-brand-line">
                       <td className="py-2">
-                        <b>{a.fullName}</b>
+                        <b>{a.fullName || "Name not set yet"}</b>
                         <br />
                         <span className="text-brand-muted">{a.email}</span>
                       </td>

@@ -113,3 +113,58 @@ textarea:focus {
   .lift:hover { transform: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* ---- Polish: type, selection, depth, and a few modern touches ---- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: var(--color-brand-teal-bright); color: var(--color-brand-ink); }
+
+/* Soft dotted grid behind hero and page headings. */
+.bg-grid {
+  background-image: radial-gradient(rgba(34, 18, 140, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+}
+
+/* Primary buttons: a lit edge, a coloured glow, and a light sweep on hover. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -10px var(--btn-glow, rgba(200, 16, 46, 0.55));
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:hover::after { transform: translateX(120%); }
+.btn-indigo { --btn-glow: rgba(34, 18, 140, 0.5); }
+.btn-teal { --btn-glow: rgba(14, 124, 126, 0.5); }
+
+/* Cards: hairline border plus a layered, low shadow instead of a flat box. */
+.card-soft {
+  box-shadow: 0 1px 2px rgba(22, 17, 46, 0.04), 0 12px 32px -16px rgba(34, 18, 140, 0.18);
+}
+
+/* Header gains a shadow only once the page has scrolled (browsers that support scroll-driven animation). */
+@keyframes header-shadow { to { box-shadow: 0 8px 24px -14px rgba(22, 17, 46, 0.35); } }
+@supports (animation-timeline: scroll()) {
+  .site-header { animation: header-shadow linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
+}
+
+/* Product photos ease in closer on hover. */
+.zoom-img img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .zoom-img img { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::after, .zoom-img img { transition: none; }
+  .btn:hover { transform: none; }
+  .btn:hover::after { transform: translateX(-120%); }
+  .group:hover .zoom-img img { transform: none; }
+  .site-header { animation: none; }
+}

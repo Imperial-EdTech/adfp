@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { RequireAccount } from "@/components/apply-gate";
 import { ApplyPrefill } from "@/components/apply-prefill";
 import { ApplyFlow } from "@/components/apply-flow";
 import { canApplyFor } from "@/domain/application";
@@ -14,9 +15,10 @@ export default async function ApplyStepPage() {
   return (
     <main className="flex-1">
       <Suspense fallback={null}>
+        <RequireAccount next="/apply/details" />
         <Prefill />
       </Suspense>
-      <ApplyFlow step="details" devices={devices.filter(canApplyFor)} employers={employers} points={points} />
+      <ApplyFlow step="details" signedIn devices={devices.filter(canApplyFor)} employers={employers} points={points} />
     </main>
   );
 }

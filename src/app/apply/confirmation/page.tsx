@@ -4,6 +4,7 @@ import { ClearApplication } from "@/components/clear-application";
 import { ButtonLink } from "@/components/page-parts";
 import { formatNaira } from "@/domain/pricing";
 import { getApplicationSummary } from "@/server/services/applications";
+import { isSignedIn } from "@/server/services/tracking";
 
 export const metadata: Metadata = { title: "Application received | ADFP", robots: { index: false } };
 
@@ -25,6 +26,7 @@ async function Confirmation({ searchParams }: Props) {
   const raw = (await searchParams).code;
   const code = Array.isArray(raw) ? raw[0] : raw;
   const summary = code ? await getApplicationSummary(code) : null;
+  const signedIn = await isSignedIn();
 
   if (!summary) {
     return (
@@ -58,7 +60,7 @@ async function Confirmation({ searchParams }: Props) {
       </span>
       <h1 className="mt-4 text-3xl font-extrabold text-brand-ink">Application received, {summary.firstName}.</h1>
       <p className="mt-2 text-brand-body">
-        We will call you to confirm, then send it to LOTUS Bank. Keep your code: you need it to track and log in.
+        We will call you to confirm, then send it to LOTUS Bank. {signedIn ? "It is saved to your dashboard, where you can follow every step." : "Keep your code: you need it to track and log in."}
       </p>
       <dl className="mt-6 divide-y divide-brand-line">
         {rows.map(([k, v]) => (
@@ -70,9 +72,15 @@ async function Confirmation({ searchParams }: Props) {
       </dl>
       <div className="mt-6 flex flex-wrap gap-3">
         <ButtonLink href={`/track/${summary.code}`}>Track my device →</ButtonLink>
-        <ButtonLink href="/signup" variant="line">
-          Create an account
-        </ButtonLink>
+        {signedIn ? (
+          <ButtonLink href="/account" variant="line">
+            Go to my dashboard
+          </ButtonLink>
+        ) : (
+          <ButtonLink href="/signup" variant="line">
+            Create an account
+          </ButtonLink>
+        )}
       </div>
     </div>
   );

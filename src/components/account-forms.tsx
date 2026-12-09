@@ -48,8 +48,8 @@ function Error({ text }: { text: string }) {
   ) : null;
 }
 
-export function SignupForm() {
-  const [v, setV] = useState({ fullName: "", email: "", password: "", code: "", phone: "" });
+export function SignupForm({ next }: { next?: string }) {
+  const [v, setV] = useState({ email: "", password: "", code: "", phone: "" });
   const { error, pending, run } = useSubmit(signUpAction);
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement>) => setV({ ...v, [k]: e.target.value });
   return (
@@ -57,14 +57,10 @@ export function SignupForm() {
       method="post"
       onSubmit={(e) => {
         e.preventDefault();
-        run({ ...v, code: v.code.trim() || undefined, phone: v.phone.trim() || undefined });
+        run({ ...v, next, code: v.code.trim() || undefined, phone: v.phone.trim() || undefined });
       }}
       className={formClass}
     >
-      <label className={labelClass}>
-        Full name
-        <input required autoComplete="name" value={v.fullName} onChange={set("fullName")} className={field} />
-      </label>
       <label className={labelClass}>
         Email
         <input required type="email" autoComplete="email" value={v.email} onChange={set("email")} className={field} />
@@ -88,14 +84,14 @@ export function SignupForm() {
         </div>
       </details>
       <button disabled={pending} className={primary}>
-        {pending ? "Creating…" : "Create account"}
+        {pending ? "Creating…" : next ? "Create account and continue →" : "Create account"}
       </button>
       <Error text={error} />
     </form>
   );
 }
 
-export function PasswordLoginForm() {
+export function PasswordLoginForm({ next }: { next?: string }) {
   const [v, setV] = useState({ email: "", password: "" });
   const { error, pending, run } = useSubmit(passwordLoginAction);
   return (
@@ -103,7 +99,7 @@ export function PasswordLoginForm() {
       method="post"
       onSubmit={(e) => {
         e.preventDefault();
-        run(v);
+        run({ ...v, next });
       }}
       className={formClass}
     >

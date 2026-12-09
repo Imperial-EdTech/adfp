@@ -13,7 +13,7 @@ export default async function TeamPage() {
       <h1 className="text-3xl font-extrabold text-brand-indigo">Team</h1>
       <p className="mt-2 max-w-2xl text-brand-body">
         Each partner role can do only its own step: LOTUS decides, IET sets up
-        and delivers, T2 activates SIMs.
+        and delivers, T2 desk staff handle SIM activation.
       </p>
       <div className="mt-6">
         <CreateStaffForm />

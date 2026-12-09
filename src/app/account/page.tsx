@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ContinueApplication } from "@/components/bag";
 import { ApplicationProgress } from "@/components/application-progress";
 import { LinkApplicationForm } from "@/components/account-forms";
 import { PageHead } from "@/components/page-parts";
@@ -14,7 +15,7 @@ export const metadata: Metadata = { title: "My account | ADFP", robots: { index:
 export default function AccountPage() {
   return (
     <main className="flex-1">
-      <PageHead kicker="My account" title="Your applications" />
+      <PageHead kicker="My dashboard" title="Your applications" />
       <section className="mx-auto max-w-3xl px-5 py-10">
         <Suspense fallback={<p className="text-brand-muted">Loading your account…</p>}>
           <Account />
@@ -31,6 +32,7 @@ async function Account() {
   return (
     <div className="flex flex-col gap-5">
       <AutoRefresh />
+      <ContinueApplication />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-brand-body">
           Signed in as <b>{account.label}</b>

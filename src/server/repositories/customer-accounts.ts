@@ -46,6 +46,11 @@ export const customerAccounts = {
     if (error) throw new Error(`Could not update password: ${error.message}`);
   },
 
+  /** Saves the name from the profile step, only when the account has none yet. */
+  async setFullNameIfEmpty(id: string, fullName: string): Promise<void> {
+    await createAdminClient().from("customer_accounts").update({ full_name: fullName }).eq("id", id).eq("full_name", "");
+  },
+
   async touchLogin(id: string): Promise<void> {
     await createAdminClient().from("customer_accounts").update({ last_login_at: new Date().toISOString() }).eq("id", id);
   },

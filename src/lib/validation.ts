@@ -22,7 +22,7 @@ const emailField = z.email().max(160);
 
 export const signupSchema = z
   .object({
-    fullName: required(120),
+    fullName: text(120).optional(), // collected later, on the profile step of the application
     email: emailField,
     password,
     code: text(20).optional(),

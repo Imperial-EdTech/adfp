@@ -58,7 +58,7 @@ export default async function DevicePage({ params }: Props) {
             </div>
           )}
           <ul className="mt-5 grid gap-1 text-sm font-bold text-brand-ink">
-            <li>✓ T2 SIM and data included</li>
+            <li>✓ SIM activation at your nearest T2 Mobile outlet</li>
             <li>✓ Set up by IET before it reaches you</li>
             <li>✓ No collateral</li>
           </ul>
@@ -77,22 +77,29 @@ export default async function DevicePage({ params }: Props) {
       <Reveal as="section" className="mt-8 rounded-3xl bg-brand-lilac p-6">
         <div role="group" aria-labelledby="pay">
         <h2 id="pay" className="text-lg font-extrabold text-brand-ink">
-          Monthly payment
+          How you pay
         </h2>
+        {device.price.priceNaira > 0 && (
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-brand-body">
+            <span>Full price of the device</span>
+            <b className="text-2xl text-brand-ink">{formatNaira(device.price.priceNaira)}</b>
+          </p>
+        )}
+        <p className="mt-2 text-sm font-bold text-brand-muted">Or spread it into monthly payments:</p>
         {monthly ? (
           <dl className="mt-3 grid gap-4 sm:grid-cols-3">
             {Object.entries(monthly).map(([months, amount]) => (
               <div key={months} className="lift rounded-2xl bg-white p-4">
-                <dt className="text-sm text-brand-muted">{months} months</dt>
-                <dd className="text-xl font-extrabold text-brand-indigo">{formatNaira(amount)}</dd>
+                <dt className="text-sm text-brand-muted">Over {months} months</dt>
+                <dd className="text-xl font-extrabold text-brand-indigo">
+                  {formatNaira(amount)}
+                  <span className="text-sm font-semibold text-brand-muted"> /month</span>
+                </dd>
               </div>
             ))}
           </dl>
         ) : (
           <p className="mt-2 text-brand-body">{device.price.availabilityNote ?? "Price coming soon."}</p>
-        )}
-        {device.price.priceNaira > 0 && (
-          <p className="mt-3 text-sm text-brand-muted">Cash price {formatNaira(device.price.priceNaira)}</p>
         )}
         </div>
       </Reveal>
