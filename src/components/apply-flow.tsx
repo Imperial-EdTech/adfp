@@ -14,25 +14,25 @@ import { type ApplyState, toggleDevice, updateApply, useApply } from "@/lib/appl
 
 type Employer = { id: string; name: string };
 type Point = { id: string; kind: string; name: string; state: string };
-export type ApplyStep = "review" | "details" | "repayment" | "lotus";
+export type ApplyStep = "review" | "account" | "details" | "repayment" | "lotus";
 
 const STEPS: { id: ApplyStep; label: string }[] = [
   { id: "review", label: "Your device" },
-  { id: "details", label: "Your details" },
+  { id: "account", label: "Account" },
+  { id: "details", label: "About you" },
   { id: "repayment", label: "Repayment" },
   { id: "lotus", label: "Send" },
 ];
 
 const DELIVERY_OPTIONS = [
   { id: "home", title: "Deliver to my address", note: "Home or office · 3–5 working days" },
-  { id: "t2", title: "Collect at a T2 shop", note: "Pick up and get your SIM activated in store" },
   { id: "lotus", title: "Collect at a LOTUS Bank branch", note: "Pick up when you visit the branch" },
 ] as const;
 
 const PAYDAYS = ["25th of the month", "26th of the month", "27th of the month", "28th of the month", "Last working day"];
 
-const card = "rounded-3xl border border-brand-line bg-white p-6";
-const btnPrimary = "rounded-full bg-brand-red px-6 py-3 font-extrabold text-white hover:bg-brand-red-dark disabled:opacity-50";
+const card = "card-soft rounded-3xl border border-brand-line bg-white p-6";
+const btnPrimary = "btn inline-block rounded-full bg-brand-red px-6 py-3 font-extrabold text-white hover:bg-brand-red-dark disabled:opacity-50";
 const input = "w-full rounded-xl border-2 border-brand-line px-3 py-2 font-normal";
 
 const noopSubscribe = () => () => {};
@@ -47,11 +47,14 @@ function hasValidPhone(s: ApplyState): boolean {
 
 export function ApplyFlow({
   step,
+  signedIn,
   devices,
   employers,
   points,
 }: {
   step: ApplyStep;
+  /** True once the visitor has an account: the device step then goes straight to their details. */
+  signedIn: boolean;
   devices: Device[];
   employers: Employer[];
   points: Point[];
@@ -73,20 +76,24 @@ export function ApplyFlow({
   const blocked =
     hydrated &&
     ((stepIndex >= 1 && chosen.length === 0) ||
-    (stepIndex >= 2 && !(s.details.fullName && hasValidPhone(s))) ||
-    (stepIndex >= 3 && !(s.consent.share && s.consent.terms)));
+    (stepIndex >= 3 && !(s.details.fullName && hasValidPhone(s))) ||
+    (stepIndex >= 4 && !(s.consent.share && s.consent.terms)));
   const redirectTo = chosen.length === 0 ? "/apply" : !(s.details.fullName && hasValidPhone(s)) ? "/apply/details" : "/apply/repayment";
+  // Each step is a new page: start it at the top, under the progress bar.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [step]);
   useEffect(() => {
     if (blocked) router.replace(redirectTo);
   }, [blocked, redirectTo, router]);
 
   return (
     <>
-      <StepsBar current={stepIndex} />
+      <ApplyStepsBar current={stepIndex} />
       <section className="bg-brand-soft px-5 py-8 sm:py-12">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_360px]">
           <div key={step} className="rise flex flex-col gap-5">
-            {step === "review" && <ReviewStep s={s} chosen={chosen} q={q} points={points} />}
+            {step === "review" && <ReviewStep s={s} chosen={chosen} q={q} points={points} signedIn={signedIn} />}
             {step === "details" && !blocked && <DetailsStep s={s} employers={employers} />}
             {step === "repayment" && !blocked && <RepaymentStep s={s} q={q} employers={employers} />}
             {step === "lotus" && !blocked && <LotusStep s={s} chosen={chosen} />}
@@ -98,7 +105,7 @@ export function ApplyFlow({
   );
 }
 
-function StepsBar({ current }: { current: number }) {
+export function ApplyStepsBar({ current }: { current: number }) {
   return (
     <nav aria-label="Application progress" className="sticky top-16 z-30 border-b border-brand-line bg-white/95 px-5 py-3 backdrop-blur">
       <ol className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
@@ -136,14 +143,14 @@ function Summary({ chosen, q, s }: { chosen: Device[]; q: Quote | null; s: Apply
           </div>
           <div>
             <b className="text-sm">{d.name}</b>
-            <p className="text-xs text-brand-muted">+ T2 SIM and data</p>
+            <p className="text-xs text-brand-muted">1-year warranty</p>
           </div>
         </div>
       ))}
       {q && (
         <>
           <div className="rounded-2xl bg-brand-indigo p-4 text-white">
-            <p className="text-xs font-bold text-brand-lilac">You pay</p>
+            <p className="text-xs font-bold text-brand-lilac">Your monthly payment</p>
             <p className="text-3xl font-extrabold">
               {formatNaira(q.monthlyTotal)}
               <span className="text-sm font-semibold text-brand-lilac"> / month</span>
@@ -152,8 +159,8 @@ function Summary({ chosen, q, s }: { chosen: Device[]; q: Quote | null; s: Apply
           </div>
           <dl className="text-sm">
             {[
-              ["Device price", q.cashTotal > 0 ? formatNaira(q.cashTotal) : "Fixed monthly plan"],
-              ["Total you’ll repay", formatNaira(q.repayableTotal)],
+              ["Full price of device", q.cashTotal > 0 ? formatNaira(q.cashTotal) : "Fixed monthly plan"],
+              [`Total over ${q.months} months`, formatNaira(q.repayableTotal)],
               ["Getting it", delivery],
               ["Collateral", "None"],
             ].map(([k, v]) => (
@@ -172,7 +179,7 @@ function Summary({ chosen, q, s }: { chosen: Device[]; q: Quote | null; s: Apply
   );
 }
 
-function ReviewStep({ s, chosen, q, points }: { s: ApplyState; chosen: Device[]; q: Quote | null; points: Point[] }) {
+function ReviewStep({ s, chosen, q, points, signedIn }: { s: ApplyState; chosen: Device[]; q: Quote | null; points: Point[]; signedIn: boolean }) {
   if (chosen.length === 0) {
     return (
       <div className={`${card} flex flex-col items-center gap-3 py-12 text-center`}>
@@ -184,8 +191,7 @@ function ReviewStep({ s, chosen, q, points }: { s: ApplyState; chosen: Device[];
       </div>
     );
   }
-  const collectKind = s.delivery === "t2" ? "t2_shop" : "lotus_branch";
-  const options = points.filter((p) => p.kind === collectKind);
+  const options = points.filter((p) => p.kind === "lotus_branch");
 
   return (
     <>
@@ -202,12 +208,17 @@ function ReviewStep({ s, chosen, q, points }: { s: ApplyState; chosen: Device[];
           </div>
           <div className="min-w-40 flex-1">
             <b className="text-lg">{d.name}</b>
-            <p className="text-sm text-brand-muted">Includes T2 SIM + data · 1-year warranty</p>
+            <p className="text-sm text-brand-muted">Set up by IET · 1-year warranty</p>
           </div>
           <div className="text-right">
+            {(q?.lines.find((l) => l.deviceId === d.id)?.priceNaira ?? 0) > 0 && (
+              <p className="text-xs text-brand-muted">
+                Full price <b className="text-brand-ink">{formatNaira(q?.lines.find((l) => l.deviceId === d.id)?.priceNaira ?? 0)}</b>
+              </p>
+            )}
             <b className="text-lg text-brand-indigo">
               {formatNaira(q?.lines.find((l) => l.deviceId === d.id)?.monthlyNaira ?? 0)}
-              <span className="text-xs text-brand-muted">/mo</span>
+              <span className="text-xs text-brand-muted"> /month</span>
             </b>
             <button type="button" onClick={() => toggleDevice(d.id)} className="block text-sm font-bold text-brand-red">
               Remove
@@ -263,7 +274,7 @@ function ReviewStep({ s, chosen, q, points }: { s: ApplyState; chosen: Device[];
         </div>
         {s.delivery !== "home" && (
           <label className="mt-4 flex flex-col gap-1 text-sm font-bold">
-            {s.delivery === "t2" ? "Choose a T2 shop" : "Choose a LOTUS Bank branch"}
+            Choose a LOTUS Bank branch
             <select className={input} value={s.locationId} onChange={(e) => updateApply({ locationId: e.target.value })}>
               <option value="">Select…</option>
               {options.map((p) => (
@@ -285,12 +296,24 @@ function ReviewStep({ s, chosen, q, points }: { s: ApplyState; chosen: Device[];
           <button disabled className={btnPrimary}>
             Choose a collection point
           </button>
-        ) : (
+        ) : signedIn ? (
           <Link href="/apply/details" className={btnPrimary}>
-            Continue to your details →
+            Continue →
+          </Link>
+        ) : (
+          <Link href="/signup?next=%2Fapply%2Fdetails" className={btnPrimary}>
+            Create account to continue →
           </Link>
         )}
       </div>
+      {!signedIn && (
+        <p className="-mt-2 text-right text-sm text-brand-muted">
+          Already have an account?{" "}
+          <Link href="/login?next=%2Fapply%2Fdetails" className="font-extrabold text-brand-indigo">
+            Log in
+          </Link>
+        </p>
+      )}
     </>
   );
 }
@@ -341,7 +364,10 @@ function DetailsStep({ s, employers }: { s: ApplyState; employers: Employer[] })
 
   return (
     <form onSubmit={next} noValidate className="flex flex-col gap-5">
-      <h1 className="text-3xl font-extrabold text-brand-ink">Tell us about you</h1>
+      <div>
+        <h1 className="text-3xl font-extrabold text-brand-ink">Tell us about you</h1>
+        <p className="mt-1 text-brand-body">Your account is ready. These details set up your profile and go with your application.</p>
+      </div>
 
       <fieldset className={card}>
         <b className="text-base">How do you earn?</b>
@@ -532,7 +558,7 @@ function RepaymentStep({ s, q, employers }: { s: ApplyState; q: Quote | null; em
         <b className="text-base">Your consent</b>
         <label className="flex gap-3 text-sm">
           <input type="checkbox" checked={s.consent.share} onChange={(e) => updateApply((cur) => ({ consent: { ...cur.consent, share: e.target.checked } }))} className="mt-1 h-4 w-4" />
-          <span>I agree that ADFP may share my details with LOTUS Bank so it can assess my application, and with T2 Mobile to activate my SIM.</span>
+          <span>I agree that ADFP may share my details with LOTUS Bank so it can assess my application.</span>
         </label>
         <label className="flex gap-3 text-sm">
           <input type="checkbox" checked={s.consent.terms} onChange={(e) => updateApply((cur) => ({ consent: { ...cur.consent, terms: e.target.checked } }))} className="mt-1 h-4 w-4" />

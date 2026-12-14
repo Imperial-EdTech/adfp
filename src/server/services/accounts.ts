@@ -31,7 +31,7 @@ export async function signUp(raw: unknown): Promise<AccountResult> {
   const proof = code && phone ? await proves(code, phone) : null;
   if (code && phone && !proof) return { ok: false, error: "not_found", message: "We could not find an application with that code and phone number." };
 
-  const id = await customerAccounts.create(email, fullName.trim(), await hashPassword(password));
+  const id = await customerAccounts.create(email, (fullName ?? "").trim(), await hashPassword(password));
   if (id === "email_taken") return { ok: false, error: "email_taken" };
   if (proof && code) await customerAccounts.linkByCode(id, normaliseCode(code));
   await startAccountSession(id);

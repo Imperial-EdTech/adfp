@@ -3,7 +3,7 @@ import Image from "next/image";
 const ITEMS = [
   { file: "IET.png", name: "Imperial EdTech", line: "Supplies and sets up your device.", w: 190, h: 32 },
   { file: "LOTUS.svg", name: "LOTUS Bank", line: "Finances it. You repay monthly.", w: 90, h: 36 },
-  { file: "T2.svg", name: "T2 Mobile", line: "Puts a SIM and data in every device.", w: 56, h: 44 },
+  { file: "T2.svg", name: "T2 Mobile", line: "Helps you activate your SIM.", w: 56, h: 44 },
 ];
 
 function Card({ item }: { item: (typeof ITEMS)[number] }) {

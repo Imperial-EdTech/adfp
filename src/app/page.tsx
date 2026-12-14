@@ -21,6 +21,7 @@ export default async function Home() {
     <main className="flex-1">
       {/* Hero */}
       <section className="relative overflow-hidden bg-brand-soft px-5 py-14 sm:py-24">
+        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
         <div aria-hidden className="drift pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-teal-tint blur-3xl" />
         <div aria-hidden className="drift pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-brand-orange-tint blur-3xl" style={{ animationDelay: "-6s" }} />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
@@ -32,7 +33,7 @@ export default async function Home() {
               Get the device you need now. Pay <span className="text-brand-red">small-small</span> every month.
             </h1>
             <p className="rise max-w-2xl text-lg text-brand-body" style={{ "--d": "160ms" } as React.CSSProperties}>
-              A phone, tablet or laptop with a T2 SIM and data inside. Pay monthly.
+              A phone, tablet or laptop, set up and ready to use. Pay monthly.
             </p>
             <div className="rise flex flex-wrap gap-3" style={{ "--d": "240ms" } as React.CSSProperties}>
               <ButtonLink href="/eligibility">Check if you qualify →</ButtonLink>
@@ -61,7 +62,7 @@ export default async function Home() {
             )}
             <div className="float absolute -right-2 top-8 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-xl sm:-right-6" style={{ "--d": "-3s" } as React.CSSProperties}>
               <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-teal-tint font-extrabold text-brand-teal">✓</span>
-              <span className="text-sm font-extrabold leading-tight text-brand-ink">T2 SIM and data<br /><span className="font-semibold text-brand-muted">already inside</span></span>
+              <span className="text-sm font-extrabold leading-tight text-brand-ink">Set up by IET<br /><span className="font-semibold text-brand-muted">ready on day one</span></span>
             </div>
           </div>
         </div>
@@ -140,7 +141,7 @@ export default async function Home() {
         <ul className="mt-6 grid gap-5 md:grid-cols-3">
           {[
             ["1", "year warranty", "Local repairs and support.", "#FDE8EC", "#C8102E"],
-            ["SIM", "and data included", "Ready to use on day one.", "#FFEDE3", "#C2410C"],
+            ["IET", "set-up included", "Windows, updates and apps installed.", "#FFEDE3", "#C2410C"],
             ["0", "collateral needed", "No guarantor either.", "#E3F6F4", "#0B6466"],
           ].map(([big, title, line, bg, fg], i) => (
             <Reveal as="li" key={title} delay={i * 90} className="flex">

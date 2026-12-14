@@ -1,4 +1,4 @@
-import { type ApplicationStatus, type StaffRole } from "./status";
+import { type ApplicationStatus, STATUSES, type StaffRole } from "./status";
 
 export const ROLE_LABELS: Record<StaffRole, string> = {
   iet_admin: "IET administrator",
@@ -22,6 +22,22 @@ const FULL_DETAIL_ROLES: readonly StaffRole[] = ["iet_admin", "lotus_officer"];
 
 export function canViewFullDetail(role: StaffRole): boolean {
   return FULL_DETAIL_ROLES.includes(role);
+}
+
+/**
+ * The stages of an application each partner may see. The database enforces the same rule
+ * (supabase/migrations/20261209090000_partner_stage_visibility.sql, can_see_status); this copy
+ * only decides what the portal lists, so keep the two in step.
+ */
+const VISIBLE_STATUSES: Record<StaffRole, readonly ApplicationStatus[]> = {
+  iet_admin: STATUSES,
+  lotus_officer: ["with_lotus", "approved", "declined", "delivered"],
+  t2_desk: ["device_setup", "sim_active", "out_for_delivery", "delivered"],
+  partnerships: STATUSES,
+};
+
+export function visibleStatuses(role: StaffRole): readonly ApplicationStatus[] {
+  return VISIBLE_STATUSES[role];
 }
 
 /** Only IET administrators manage the team. */

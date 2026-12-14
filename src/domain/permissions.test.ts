@@ -7,6 +7,7 @@ import {
   canReadOrganisations,
   canViewFullDetail,
   canViewRepayments,
+  visibleStatuses,
 } from "./permissions";
 
 describe("permissions", () => {
@@ -36,5 +37,13 @@ describe("permissions", () => {
   it("lets only full-detail roles add notes", () => {
     expect(canAddNotes("lotus_officer")).toBe(true);
     expect(canAddNotes("t2_desk")).toBe(false);
+  });
+
+  it("keeps LOTUS and T2 out of each other's stages", () => {
+    const lotus = visibleStatuses("lotus_officer");
+    const t2 = visibleStatuses("t2_desk");
+    for (const s of ["device_setup", "sim_active", "out_for_delivery"] as const) expect(lotus).not.toContain(s);
+    for (const s of ["with_lotus", "approved", "declined"] as const) expect(t2).not.toContain(s);
+    expect(visibleStatuses("iet_admin")).toHaveLength(7);
   });
 });

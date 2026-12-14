@@ -32,7 +32,7 @@ export default function HelpPage() {
           </div>
           <div className="rounded-2xl border border-brand-line p-6">
             <b>Visit us</b>
-            <p>Any T2 shop or LOTUS branch.</p>
+            <p>Any LOTUS branch.</p>
           </div>
           <Link href="/faq" className="font-extrabold text-brand-indigo">
             Read the FAQ →

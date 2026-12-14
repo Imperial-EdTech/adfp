@@ -6,6 +6,7 @@ import { PARTNER_LOGOS } from "@/content/logos";
 export function PageHead({ kicker, title, intro }: { kicker: string; title: string; intro?: string }) {
   return (
     <section className="relative overflow-hidden bg-brand-soft px-5 py-12">
+      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
       <div aria-hidden className="drift pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand-teal-tint blur-3xl" />
       <div className="relative mx-auto max-w-6xl">
         <p className="rise text-sm font-extrabold uppercase tracking-wide text-brand-teal">{kicker}</p>
@@ -50,9 +51,9 @@ export function ButtonLink({
   variant?: "red" | "line" | "indigo" | "teal";
 }) {
   const styles = {
-    red: "bg-brand-red text-white hover:bg-brand-red-dark",
-    indigo: "bg-brand-indigo text-white hover:bg-brand-indigo-dark",
-    teal: "bg-brand-teal text-white hover:opacity-90",
+    red: "btn bg-brand-red text-white hover:bg-brand-red-dark",
+    indigo: "btn btn-indigo bg-brand-indigo text-white hover:bg-brand-indigo-dark",
+    teal: "btn btn-teal bg-brand-teal text-white",
     line: "border-2 border-brand-line bg-white text-brand-indigo hover:border-brand-indigo",
   }[variant];
   return (

@@ -1,9 +1,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { safeNext } from "@/lib/safe-next";
 import { loginSchema } from "@/lib/validation";
 import { linkApplication, loginWithPassword, resetPassword, signUp, type AccountResult } from "@/server/services/accounts";
 import { currentAccountId, loginWithCode, logout } from "@/server/services/tracking";
+
+const nextOf = (input: unknown): unknown => (input && typeof input === "object" ? (input as { next?: unknown }).next : undefined);
 
 export async function loginAction(input: { code: string; phone: string }): Promise<{ ok: false; error: "not_found" | "too_many_requests" }> {
   const parsed = loginSchema.safeParse(input);
@@ -15,13 +18,13 @@ export async function loginAction(input: { code: string; phone: string }): Promi
 
 export async function signUpAction(input: unknown): Promise<AccountResult> {
   const res = await signUp(input);
-  if (res.ok) redirect("/account");
+  if (res.ok) redirect(safeNext(nextOf(input)) ?? "/account");
   return res;
 }
 
 export async function passwordLoginAction(input: unknown): Promise<AccountResult> {
   const res = await loginWithPassword(input);
-  if (res.ok) redirect("/account");
+  if (res.ok) redirect(safeNext(nextOf(input)) ?? "/account");
   return res;
 }
 

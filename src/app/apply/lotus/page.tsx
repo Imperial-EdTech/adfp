@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { RequireAccount } from "@/components/apply-gate";
 import { ApplyFlow } from "@/components/apply-flow";
 import { canApplyFor } from "@/domain/application";
 import { listDevices } from "@/server/services/catalogue";
@@ -10,7 +12,10 @@ export default async function ApplyStepPage() {
   const [devices, employers, points] = await Promise.all([listDevices(), listEmployers(), listCollectionPoints()]);
   return (
     <main className="flex-1">
-      <ApplyFlow step="lotus" devices={devices.filter(canApplyFor)} employers={employers} points={points} />
+      <Suspense fallback={null}>
+        <RequireAccount next="/apply/lotus" />
+      </Suspense>
+      <ApplyFlow step="lotus" signedIn devices={devices.filter(canApplyFor)} employers={employers} points={points} />
     </main>
   );
 }

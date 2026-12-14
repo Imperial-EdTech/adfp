@@ -6,19 +6,24 @@ const states = (status: Parameters<typeof customerTimeline>[0], d: "delivery" | 
 
 describe("customerTimeline", () => {
   it("marks the current step and everything before it", () => {
-    expect(states("with_lotus")).toEqual(["now", "todo", "todo", "todo", "todo", "todo"]);
-    expect(states("device_setup")).toEqual(["done", "done", "now", "todo", "todo", "todo"]);
-    expect(states("out_for_delivery")).toEqual(["done", "done", "done", "done", "now", "todo"]);
+    expect(states("with_lotus")).toEqual(["now", "todo", "todo", "todo", "todo"]);
+    expect(states("device_setup")).toEqual(["done", "done", "now", "todo", "todo"]);
+    expect(states("out_for_delivery")).toEqual(["done", "done", "done", "now", "todo"]);
   });
 
   it("treats delivered as fully complete", () => {
-    expect(states("delivered")).toEqual(["done", "done", "done", "done", "done", "done"]);
+    expect(states("delivered")).toEqual(["done", "done", "done", "done", "done"]);
   });
 
   it("words the handover step for delivery and collection", () => {
-    expect(customerTimeline("sim_active", "delivery")[4].title).toBe("Out for delivery");
-    expect(customerTimeline("sim_active", "collection")[4].title).toBe("Ready for collection");
-    expect(customerTimeline("delivered", "collection")[5].title).toBe("Collected");
+    expect(customerTimeline("sim_active", "delivery")[3].title).toBe("Out for delivery");
+    expect(customerTimeline("sim_active", "collection")[3].title).toBe("Ready for collection");
+    expect(customerTimeline("delivered", "collection")[4].title).toBe("Collected");
+  });
+
+  it("never shows a T2 or SIM step to customers", () => {
+    expect(customerTimeline("sim_active", "delivery").map((s) => s.key)).not.toContain("sim_active");
+    expect(states("sim_active")).toEqual(states("device_setup"));
   });
 
   it("shows a declined application as a short, honest path", () => {

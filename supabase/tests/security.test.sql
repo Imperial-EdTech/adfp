@@ -93,12 +93,8 @@ begin
   -- T2 cannot read the base tables, only the masked view.
   if (select count(*) from public.applications) <> 0 then raise exception 't2_desk must not read applications'; end if;
   if (select count(*) from public.customers) <> 0 then raise exception 't2_desk must not read customers'; end if;
-  if (select customer_name from public.applications_masked where id = '20000000-0000-0000-0000-000000000001') <> 'A** O*****' then
-    raise exception 'masked name is wrong: %', (select customer_name from public.applications_masked where id = '20000000-0000-0000-0000-000000000001');
-  end if;
-  if (select customer_phone from public.applications_masked where id = '20000000-0000-0000-0000-000000000001') !~ '^0803\*+290$' then
-    raise exception 'masked phone is wrong: %', (select customer_phone from public.applications_masked where id = '20000000-0000-0000-0000-000000000001');
-  end if;
+  -- Applicants still with LOTUS are not T2's business: not even a masked row.
+  if (select count(*) from public.applications_masked where id = '20000000-0000-0000-0000-000000000001') <> 0 then raise exception 't2_desk can see an application still with LOTUS'; end if;
   if public.mask_phone('+2348031182290') <> '0803****290' then
     raise exception 'canonical phone masked wrongly: %', public.mask_phone('+2348031182290');
   end if;
@@ -145,6 +141,42 @@ begin
   begin delete from public.application_events; raise exception 'events were deletable';
   exception when insufficient_privilege then null; end;
 end $$;
+
+-- ---------------------------------------------------------------- partners only see their own stages
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated","aal":"aal2"}', true);
+do $$ begin
+  perform public.advance_application('20000000-0000-0000-0000-000000000001', 'device_setup');
+end $$;
+
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a3","role":"authenticated","aal":"aal2"}', true);
+do $$ begin
+  if (select customer_name from public.applications_masked where id = '20000000-0000-0000-0000-000000000001') <> 'A** O*****' then
+    raise exception 't2_desk cannot see its own stage, or the name is not masked';
+  end if;
+  if (select customer_phone from public.applications_masked where id = '20000000-0000-0000-0000-000000000001') !~ '^0803[*]+290$' then
+    raise exception 'masked phone is wrong';
+  end if;
+  if (select count(*) from public.applications) <> 0 or (select count(*) from public.customers) <> 0 then
+    raise exception 't2_desk read unmasked data';
+  end if;
+end $$;
+
+-- LOTUS has handed over: device set-up is not its stage any more.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a2","role":"authenticated","aal":"aal2"}', true);
+do $$ begin
+  if (select count(*) from public.applications where id = '20000000-0000-0000-0000-000000000001') <> 0 then raise exception 'lotus_officer can see a device set-up application'; end if;
+  if (select count(*) from public.customers where id = '10000000-0000-0000-0000-000000000001') <> 0 then raise exception 'lotus_officer can read a customer of a stage it cannot see'; end if;
+  if (select count(*) from public.application_items where application_id = '20000000-0000-0000-0000-000000000001') <> 0 then raise exception 'lotus_officer can read items of a hidden stage'; end if;
+  if (select count(*) from public.application_events where application_id = '20000000-0000-0000-0000-000000000001') <> 0 then raise exception 'lotus_officer can read history of a hidden stage'; end if;
+end $$;
+
+-- IET sees every stage.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated","aal":"aal2"}', true);
+do $$ begin
+  if (select count(*) from public.applications where id = '20000000-0000-0000-0000-000000000001') <> 1 then raise exception 'iet_admin cannot see every stage'; end if;
+end $$;
+reset role;
 
 -- ---------------------------------------------------------------- price history
 do $$

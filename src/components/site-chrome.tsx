@@ -14,7 +14,7 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-line bg-white/90 backdrop-blur">
+    <header className="site-header sticky top-0 z-40 border-b border-brand-line bg-white/80 backdrop-blur-xl">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-indigo">
           ADFP
@@ -39,7 +39,7 @@ export function SiteHeader() {
           </span>
           <Link
             href="/eligibility"
-            className="rounded-full bg-brand-red px-4 py-2 text-sm font-extrabold text-white transition hover:bg-brand-red-dark active:scale-95"
+            className="btn rounded-full bg-brand-red px-4 py-2 text-sm font-extrabold text-white hover:bg-brand-red-dark active:scale-95"
           >
             Check eligibility
           </Link>
@@ -108,8 +108,8 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap justify-between gap-4 text-xs leading-relaxed">
           <p className="max-w-3xl">
-            Credit by LOTUS Bank, subject to approval. Monthly amounts are indicative. Devices by Imperial EdTech. SIM and
-            data by T2 Mobile.
+            Credit by LOTUS Bank, subject to approval. Monthly amounts are indicative. Devices by Imperial EdTech. SIM
+            activation at T2 Mobile outlets.
           </p>
           <span className="flex gap-4">
             <Link href="/privacy" className="hover:text-white">

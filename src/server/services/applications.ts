@@ -15,7 +15,7 @@ import { supabaseDeviceRepository as devices } from "@/server/repositories/devic
 import { supabaseProgrammeRepository as programme } from "@/server/repositories/programme";
 
 /** Bump when the consent wording changes, so every consent record names the text that was agreed. */
-const CONSENT_TEXT_VERSION = "v1-draft";
+const CONSENT_TEXT_VERSION = "v2-draft";
 
 export type SubmitResult =
   | { ok: true; code: string }
@@ -108,7 +108,10 @@ export async function submitApplication(raw: unknown): Promise<SubmitResult> {
 
   // Signed in with an account: the new application appears there straight away.
   const who = await getCustomerIdentity();
-  if (who?.account) await customerAccounts.linkByCode(who.account, code);
+  if (who?.account) {
+    await customerAccounts.linkByCode(who.account, code);
+    await customerAccounts.setFullNameIfEmpty(who.account, details.fullName);
+  }
 
   // LOTUS handover is manual for now: staff pick the application up from the portal queue.
   return { ok: true, code };

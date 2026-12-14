@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { StatusBadge } from "@/components/portal/ui";
-import { canViewFullDetail, STATUS_LABELS } from "@/domain/permissions";
+import { canViewFullDetail, STATUS_LABELS, visibleStatuses } from "@/domain/permissions";
 import { formatPhone } from "@/domain/phone";
-import { STATUSES, type ApplicationStatus } from "@/domain/status";
+import { type ApplicationStatus } from "@/domain/status";
 import { formatDate } from "@/lib/format";
 import { requireStaff } from "@/server/auth/session";
 import { listQueue } from "@/server/services/portal";
@@ -13,7 +13,8 @@ export default async function ApplicationsPage({ searchParams }: Props) {
   const session = await requireStaff();
   const rows = await listQueue(session);
   const { status } = await searchParams;
-  const filter = STATUSES.find((s) => s === status) as ApplicationStatus | undefined;
+  const statuses = visibleStatuses(session.role);
+  const filter = statuses.find((s) => s === status) as ApplicationStatus | undefined;
   const shown = filter ? rows.filter((r) => r.status === filter) : rows;
   const full = canViewFullDetail(session.role);
 
@@ -32,7 +33,7 @@ export default async function ApplicationsPage({ searchParams }: Props) {
         >
           All ({rows.length})
         </Link>
-        {STATUSES.map((s) => (
+        {statuses.map((s) => (
           <Link
             key={s}
             href={`/portal/applications?status=${s}`}

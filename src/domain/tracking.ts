@@ -9,7 +9,8 @@ export type StepState = "done" | "now" | "todo";
 export type TimelineStep = { key: string; title: string; detail: string; state: StepState };
 
 // Position of each status on the customer's path (0 = submitted, with LOTUS).
-const ORDER: ApplicationStatus[] = ["with_lotus", "approved", "device_setup", "sim_active", "out_for_delivery", "delivered"];
+// The internal SIM-activation status shares the "device set up" step: customers are not shown a SIM step.
+const ORDER: ApplicationStatus[] = ["with_lotus", "approved", "device_setup", "out_for_delivery", "delivered"];
 
 export function customerTimeline(status: ApplicationStatus, delivery: "delivery" | "collection"): TimelineStep[] {
   const handover = delivery === "delivery" ? "Out for delivery" : "Ready for collection";
@@ -17,7 +18,6 @@ export function customerTimeline(status: ApplicationStatus, delivery: "delivery"
     { key: "with_lotus", title: "Application received", detail: "LOTUS Bank is reviewing your application." },
     { key: "approved", title: "Application approved", detail: "LOTUS Bank approved your financing." },
     { key: "device_setup", title: "Device set up by IET", detail: "Windows, updates and your apps installed. Warranty registered." },
-    { key: "sim_active", title: "T2 SIM activated", detail: "Your SIM and data bundle are active and inside the device." },
     {
       key: "out_for_delivery",
       title: handover,
@@ -29,7 +29,7 @@ export function customerTimeline(status: ApplicationStatus, delivery: "delivery"
     {
       key: "delivered",
       title: delivery === "delivery" ? "Delivered" : "Collected",
-      detail: "Enjoy your device. Support is one message away.",
+      detail: "Enjoy your device. To activate your SIM, go to the nearest T2 Mobile outlet.",
     },
   ];
 
@@ -45,7 +45,7 @@ export function customerTimeline(status: ApplicationStatus, delivery: "delivery"
     ];
   }
 
-  const at = ORDER.indexOf(status);
+  const at = ORDER.indexOf(status === "sim_active" ? "device_setup" : status);
   return steps.map((s, i) => ({
     ...s,
     // The final step is complete as soon as it is reached, not "in progress".

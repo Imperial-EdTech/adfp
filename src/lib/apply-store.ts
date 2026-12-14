@@ -7,7 +7,7 @@ import type { Answers } from "@/domain/eligibility";
  * In-progress eligibility answers and application, kept in this browser only (localStorage).
  * Nothing is sent to the server until the final submit. No ID, BVN or bank details are ever held.
  */
-export type DeliveryChoice = "home" | "t2" | "lotus";
+export type DeliveryChoice = "home" | "lotus";
 
 export type ApplyState = {
   answers: Partial<Answers>;
@@ -73,6 +73,8 @@ function read(): ApplyState {
     const raw = localStorage.getItem(KEY);
     const saved = raw ? (JSON.parse(raw) as Partial<ApplyState>) : {};
     cache = { ...INITIAL_STATE, ...saved, details: { ...INITIAL_STATE.details, ...saved.details } };
+    // Applications saved before T2 shops were removed as a collection point: fall back to a LOTUS branch.
+    if ((cache.delivery as string) === "t2") cache = { ...cache, delivery: "lotus", locationId: "" };
   } catch {
     cache = INITIAL_STATE;
   }

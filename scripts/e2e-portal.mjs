@@ -16,13 +16,14 @@ const h = await startHarness({ iet: "iet_admin", lotus: "lotus_officer", t2: "t2
 const { emails, cleanup } = h;
 const login = (email, { mfa = true } = {}) => h.login(email, mfa);
 
-// A fresh application to walk through the workflow.
+// A fresh application to walk through the workflow. The phone number is unique to this run so the customer has no older applications.
+const phone = "+234801" + String(Math.floor(Math.random() * 10000)).padStart(4, "0") + "678";
 const { data: device } = await admin.from("devices").select("id").eq("id", "aelia").single();
 const { data: loc } = await admin.from("locations").select("id").limit(1).single();
 const code = (
   await admin.rpc("submit_application", {
     p: {
-      customer: { full_name: "Portal Tester", phone: "+2348012345678", email: "t@x.test", state: "Lagos", address: "1 Road", earning_type: "business", employer_or_business: "Shop" },
+      customer: { full_name: "Portal Tester", phone, email: "t@x.test", state: "Lagos", address: "1 Road", earning_type: "business", employer_or_business: "Shop" },
       eligibility: null,
       consents: [{ purpose: "test", text_version: "e2e" }],
       application: { repayment_route: "direct_debit", period_months: 24, delivery: "collection", location_id: loc.id },
@@ -57,12 +58,18 @@ check("lotus sees the application", ((await lotus.from("applications").select("i
 check("lotus cannot set up a device (not approved yet / not its step)", (await advance(lotus, "device_setup")).error !== null);
 check("iet cannot approve financing", (await advance(iet, "approved")).error !== null);
 check("t2 cannot approve financing", (await advance(t2, "approved")).error !== null);
+check("t2 cannot see an application still with LOTUS", ((await t2.from("applications_masked").select("id").eq("id", id)).data ?? []).length === 0);
+check("partnerships still sees it masked", ((await partner.from("applications_masked").select("id").eq("id", id)).data ?? []).length === 1);
 check("lotus approves", (await advance(lotus, "approved")).error === null);
+check("lotus still sees it once approved", ((await lotus.from("applications").select("id").eq("id", id)).data ?? []).length === 1);
 check("lotus cannot approve twice", (await advance(lotus, "approved")).error !== null);
 check("lotus cannot skip ahead", (await advance(lotus, "sim_active")).error !== null);
 check("t2 cannot set up the device", (await advance(t2, "device_setup")).error !== null);
 check("iet sets up the device", (await advance(iet, "device_setup")).error === null);
 check("iet cannot activate the SIM", (await advance(iet, "sim_active")).error !== null);
+check("lotus no longer sees it at device set-up", ((await lotus.from("applications").select("id").eq("id", id)).data ?? []).length === 0);
+check("lotus cannot read its customer or items either", ((await lotus.from("customers").select("id").eq("phone", phone)).data ?? []).length === 0 && ((await lotus.from("application_items").select("application_id").eq("application_id", id)).data ?? []).length === 0);
+check("iet still sees every stage", ((await iet.from("applications").select("id").eq("id", id)).data ?? []).length === 1);
 
 check("t2 cannot read base applications", ((await t2.from("applications").select("id")).data ?? []).length === 0);
 check("t2 cannot read customers", ((await t2.from("customers").select("id")).data ?? []).length === 0);
@@ -75,6 +82,7 @@ check("partnerships cannot change status", (await advance(partner, "out_for_deli
 
 check("iet marks out for delivery", (await advance(iet, "out_for_delivery")).error === null);
 check("iet marks delivered", (await advance(iet, "delivered")).error === null);
+check("lotus sees it again once delivered (repayments)", ((await lotus.from("applications").select("id").eq("id", id)).data ?? []).length === 1);
 check("delivered is final", (await advance(iet, "declined")).error !== null);
 
 const events = (await iet.from("application_events").select("to_status, actor_role").eq("application_id", id).order("id")).data ?? [];
