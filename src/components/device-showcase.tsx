@@ -18,7 +18,7 @@ export function DeviceShowcase({ children }: { children: React.ReactNode }) {
   const [playing, setPlaying] = useState(true);
   const n = DEVICES.length;
   const index = turn % n;
-  const purpose = PURPOSES[turn % PURPOSES.length];
+  const word = turn % PURPOSES.length;
 
   useEffect(() => {
     if (!playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -58,8 +58,18 @@ export function DeviceShowcase({ children }: { children: React.ReactNode }) {
         <span className="sr-only">Get the device you need for work, business, school or learning. Pay small-small.</span>
         <span aria-hidden>
           Get the device you need for{" "}
-          <span key={purpose} className="rise inline-block text-brand-teal-ink">
-            {purpose}.
+          {/* Every word sits in the same cell, so the sentence holds still while only this one swipes up. */}
+          <span className="-mb-[0.12em] inline-grid overflow-hidden pb-[0.12em] align-bottom text-brand-teal-ink">
+            {PURPOSES.map((p, i) => (
+              <span
+                key={p}
+                className={`col-start-1 row-start-1 text-left transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  i === word ? "translate-y-0 opacity-100" : i === (word + PURPOSES.length - 1) % PURPOSES.length ? "-translate-y-full opacity-0" : "translate-y-full opacity-0"
+                }`}
+              >
+                {p}.
+              </span>
+            ))}
           </span>
           <br />
           Pay <span className="text-brand-red-ink">small-small</span>.

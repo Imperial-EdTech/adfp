@@ -235,11 +235,20 @@ details.faq[open]::details-content { block-size: auto; }
 @media (min-width: 640px) { .partner-card { width: 320px; } }
 .partner-panel {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 22px;
-  background: #22128c; color: #fff; transform: translateY(-102%); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgba(34, 18, 140, 0.74); backdrop-filter: blur(3px); color: #fff; transform: translateY(-102%); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .partner-card:hover .partner-panel, .partner-card:focus .partner-panel { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .partner-strip { overflow-x: auto; }
   .partner-track { animation: none; }
   .partner-panel { transition: none; }
+}
+
+/* Home page device cards: rise, glow and bring the photo forward on hover. */
+.showpiece { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease; }
+.showpiece:hover { transform: translateY(-12px); border-color: var(--color-brand-teal); box-shadow: 0 30px 50px -22px rgba(34, 18, 140, 0.45); }
+.showpiece:hover .zoom-img img { transform: scale(1.12) rotate(-3deg); }
+@media (prefers-reduced-motion: reduce) {
+  .showpiece { transition: none; }
+  .showpiece:hover, .showpiece:hover .zoom-img img { transform: none; }
 }

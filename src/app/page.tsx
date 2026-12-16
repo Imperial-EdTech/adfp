@@ -109,10 +109,10 @@ export default async function Home() {
             See all devices →
           </Link>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((d, i) => (
             <Reveal key={d.id} delay={i * 90}>
-              <DeviceCard device={d} />
+              <DeviceCard device={d} featured />
             </Reveal>
           ))}
         </div>

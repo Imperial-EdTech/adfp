@@ -16,14 +16,14 @@ export function StockBadge({ stock }: { stock: StockStatus }) {
 }
 
 /** Store-style product card: photo, name, price, stock and one clear action, "View device". */
-export function DeviceCard({ device }: { device: Device }) {
+export function DeviceCard({ device, featured = false }: { device: Device; featured?: boolean }) {
   const monthly = monthlyByPeriod(device);
   const href = `/devices/${device.id}`;
   return (
-    <article className="group lift card-soft flex flex-col overflow-hidden rounded-3xl border border-brand-line bg-surface">
+    <article className={`group ${featured ? "showpiece h-full" : "lift"} card-soft flex flex-col overflow-hidden rounded-3xl border border-brand-line bg-surface`}>
       <div className="relative">
         <Link href={href} aria-label={`View ${device.name}`} className="zoom-img block overflow-hidden">
-          <DeviceImage device={device} heightClass="h-60" />
+          <DeviceImage device={device} heightClass={featured ? "h-80" : "h-60"} />
         </Link>
         {device.flag && (
           <span
@@ -35,7 +35,7 @@ export function DeviceCard({ device }: { device: Device }) {
         )}
         <HeartButton deviceId={device.id} name={device.name} className="absolute right-3 top-3" />
       </div>
-      <div className="flex flex-1 flex-col gap-2 border-t border-brand-line p-5">
+      <div className={`flex flex-1 flex-col gap-2 border-t border-brand-line ${featured ? "p-6" : "p-5"}`}>
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-bold uppercase tracking-wide text-brand-muted">{device.categoryLabel}</p>
           <StockBadge stock={device.price.stock} />
