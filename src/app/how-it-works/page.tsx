@@ -22,7 +22,7 @@ export default async function HowItWorksPage() {
       <section className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-12">
         <ol className="flex flex-col gap-5">
           {HOW_IT_WORKS.map((s, i) => (
-            <Reveal as="li" key={s.n} delay={i * 60} className="lift flex gap-5 rounded-3xl border border-brand-line bg-white p-6">
+            <Reveal as="li" key={s.n} delay={i * 60} className="lift flex gap-5 rounded-3xl border border-brand-line bg-surface p-6">
               <span
                 className="flex h-11 w-11 flex-none items-center justify-center rounded-xl font-extrabold text-white"
                 style={{ background: s.color }}
@@ -33,8 +33,8 @@ export default async function HowItWorksPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-lg font-extrabold text-brand-ink">{s.title}</h2>
                   <span
-                    className="rounded-full px-3 py-1 text-sm font-extrabold"
-                    style={{ background: s.tint, color: s.color }}
+                    className="tint-bg accent-text rounded-full px-3 py-1 text-sm font-extrabold"
+                    style={{ "--tint": s.tint, "--accent": s.color } as React.CSSProperties}
                   >
                     {s.who}
                   </span>
@@ -46,7 +46,7 @@ export default async function HowItWorksPage() {
         </ol>
 
         {example && monthly && (
-          <section aria-labelledby="example" className="mt-4 rounded-3xl border border-brand-line bg-white p-6">
+          <section aria-labelledby="example" className="mt-4 rounded-3xl border border-brand-line bg-surface p-6">
             <h2 id="example" className="text-lg font-extrabold text-brand-ink">
               Example: {example.name}
             </h2>
@@ -66,7 +66,7 @@ export default async function HowItWorksPage() {
                   {Object.entries(monthly).map(([months, amount]) => (
                     <tr key={months} className="border-t border-brand-line">
                       <td className="py-3 font-bold">{months} months</td>
-                      <td className="font-extrabold text-brand-indigo">{formatNaira(amount)}</td>
+                      <td className="font-extrabold text-brand-heading">{formatNaira(amount)}</td>
                       <td>{formatNaira(amount * Number(months))}</td>
                     </tr>
                   ))}

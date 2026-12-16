@@ -29,7 +29,7 @@ export default async function ReportsPage() {
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold text-brand-indigo">Reports</h1>
+          <h1 className="text-3xl font-extrabold text-brand-heading">Reports</h1>
           <p className="mt-1 text-sm text-brand-muted">Based on the applications visible to {ROLE_LABELS[session.role]}.</p>
         </div>
         <a href="/portal/export/applications" className="rounded-full bg-brand-indigo px-5 py-2 font-extrabold text-white hover:bg-brand-indigo-dark">

@@ -34,16 +34,16 @@ async function Gate({ searchParams }: Props) {
     <div className="flex flex-col gap-6">
       <PasswordLoginForm next={next ?? undefined} />
       <p className="text-sm text-brand-body">
-        <Link href="/login/reset" className="font-extrabold text-brand-indigo">
+        <Link href="/login/reset" className="font-extrabold text-brand-heading">
           Forgot your password?
         </Link>
         {" · "}
-        <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className="font-extrabold text-brand-indigo">
+        <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className="font-extrabold text-brand-heading">
           Create an account
         </Link>
       </p>
-      <details className="max-w-md rounded-3xl border border-brand-line bg-white p-5">
-        <summary className="cursor-pointer font-extrabold text-brand-indigo">No account? Use your application code</summary>
+      <details className="max-w-md rounded-3xl border border-brand-line bg-surface p-5">
+        <summary className="cursor-pointer font-extrabold text-brand-heading">No account? Use your application code</summary>
         <div className="mt-4">
           <CustomerLoginForm />
         </div>

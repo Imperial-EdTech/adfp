@@ -2,34 +2,64 @@
 
 /* ADFP brand tokens, extracted from the reference design (design/adfp-website-design.html). */
 @theme inline {
-  --color-brand-indigo: #22128c;
+  /* Fixed brand colours: used behind white text, so they barely change between themes. */
+  --color-brand-indigo: var(--indigo);
   --color-brand-indigo-dark: #16112e;
-  --color-brand-ink: #16112e;
-  --color-brand-body: #4e4a63;
-  --color-brand-muted: #6b6782;
-  --color-brand-line: #ece9f3;
-  --color-brand-soft: #f6f4fb;
-  --color-brand-lilac: #efebff;
   --color-brand-red: #c8102e;
   --color-brand-red-dark: #a50d26;
-  --color-brand-red-tint: #fde8ec;
   --color-brand-teal: #0e7c7e;
   --color-brand-teal-bright: #1fc7c9;
-  --color-brand-teal-tint: #e3f6f4;
   --color-brand-orange: #c2410c;
   --color-brand-orange-bright: #f5550a;
-  --color-brand-orange-tint: #ffede3;
   --color-brand-gold: #ffc23d;
-  --color-brand-sand: #fff1d6;
+  --color-brand-lilac: #efebff;
+  /* Theme-aware colours: surfaces, text and tints. */
+  --color-surface: var(--surface);
+  --color-brand-ink: var(--ink);
+  --color-brand-body: var(--body);
+  --color-brand-muted: var(--muted);
+  --color-brand-line: var(--line);
+  --color-brand-soft: var(--soft);
+  --color-brand-heading: var(--heading);
+  --color-brand-red-ink: var(--red-ink);
+  --color-brand-teal-ink: var(--teal-ink);
+  --color-brand-orange-ink: var(--orange-ink);
+  --color-brand-lilac-tint: var(--lilac-tint);
+  --color-brand-red-tint: var(--red-tint);
+  --color-brand-teal-tint: var(--teal-tint);
+  --color-brand-orange-tint: var(--orange-tint);
+  --color-brand-sand: var(--sand);
   --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 :root {
   color-scheme: light;
+  --page: #ffffff; --surface: #ffffff; --soft: #f6f4fb; --line: #ece9f3;
+  --ink: #16112e; --body: #4e4a63; --muted: #6b6782; --heading: #22128c; --indigo: #22128c;
+  --red-ink: #c8102e; --teal-ink: #0e7c7e; --orange-ink: #c2410c;
+  --lilac-tint: #efebff; --red-tint: #fde8ec; --teal-tint: #e3f6f4; --orange-tint: #ffede3; --sand: #fff1d6;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e0c1a; --surface: #18152b; --soft: #13101f; --line: #2d2948;
+  --ink: #f3f1fb; --body: #c5c1d8; --muted: #9f9bb8; --heading: #bcb2ff; --indigo: #4330c4;
+  --red-ink: #ff7088; --teal-ink: #55d8da; --orange-ink: #ff9760;
+  --lilac-tint: #241f47; --red-tint: #3a1724; --teal-tint: #102f34; --orange-tint: #382112; --sand: #342a12;
+}
+
+/* Sections with their own colour pair (--tint background, --accent text) stay readable in the dark. */
+.tint-bg { background: var(--tint); }
+.accent-text { color: var(--accent); }
+.accent-bg { background: var(--accent); }
+[data-theme="dark"] .tint-bg { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+[data-theme="dark"] .accent-text { color: color-mix(in srgb, var(--accent) 35%, white); }
+
+.theme-sun, [data-theme="dark"] .theme-moon { display: none; }
+[data-theme="dark"] .theme-sun { display: block; }
+
 body {
-  background: #ffffff;
+  background: var(--page);
   color: var(--color-brand-ink);
   font-family: var(--font-sans);
 }
@@ -98,15 +128,7 @@ textarea:focus {
   outline: none;
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-.marquee-track { animation: marquee 40s linear infinite; }
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track { animation-play-state: paused; }
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
   .ring { animation: none; }
   html { scroll-behavior: auto; }
   .rise, .pop, .float, .drift { animation: none; }
@@ -167,4 +189,35 @@ p, li { text-wrap: pretty; }
   .btn:hover::after { transform: translateX(-120%); }
   .group:hover .zoom-img img { transform: none; }
   .site-header { animation: none; }
+}
+
+/* ---- Effects ---- */
+[data-theme="dark"] .bg-grid { background-image: radial-gradient(rgba(188, 178, 255, 0.14) 1px, transparent 1px); }
+
+/* Reading progress line under the header. */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .scroll-progress {
+    display: block; position: absolute; inset: auto 0 -1px 0; height: 3px; transform-origin: left;
+    background: linear-gradient(90deg, #c8102e, #f5550a, #1fc7c9);
+    animation: grow-x linear both; animation-timeline: scroll(root);
+  }
+}
+
+/* Carousel track: native swipe and snap, no scrollbar. */
+.snap-track { scrollbar-width: none; }
+.snap-track::-webkit-scrollbar { display: none; }
+
+/* FAQ answers slide open (browsers without support simply open them at once). */
+details.faq { interpolate-size: allow-keywords; }
+details.faq::details-content {
+  block-size: 0; overflow: hidden;
+  transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+details.faq[open]::details-content { block-size: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { animation: none; }
+  details.faq::details-content { transition: none; }
 }

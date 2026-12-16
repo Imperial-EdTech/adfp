@@ -34,7 +34,7 @@ export default function HelpPage() {
             <b>Visit us</b>
             <p>Any LOTUS branch.</p>
           </div>
-          <Link href="/faq" className="font-extrabold text-brand-indigo">
+          <Link href="/faq" className="font-extrabold text-brand-heading">
             Read the FAQ →
           </Link>
         </div>

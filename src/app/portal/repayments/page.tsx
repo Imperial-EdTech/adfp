@@ -11,7 +11,7 @@ export default async function RepaymentsPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
-      <h1 className="text-3xl font-extrabold text-brand-indigo">Repayments</h1>
+      <h1 className="text-3xl font-extrabold text-brand-heading">Repayments</h1>
       <p className="mt-2 max-w-2xl rounded-xl bg-brand-sand p-3 text-sm">
         Expected figures only. They come from the agreed monthly amounts of delivered devices. Real collected, due and overdue
         amounts arrive when LOTUS Bank shares repayment data.
@@ -26,7 +26,7 @@ export default async function RepaymentsPage() {
           <dd className="text-3xl font-extrabold">{formatNaira(monthlyTotal)}</dd>
         </div>
       </dl>
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-line bg-white">
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-line bg-surface">
         <table className="w-full min-w-[640px] text-left text-sm tabular-nums">
           <thead className="bg-brand-soft text-brand-muted">
             <tr>
@@ -48,7 +48,7 @@ export default async function RepaymentsPage() {
             {rows.map((r) => (
               <tr key={r.code} className="border-t border-brand-line">
                 <td className="px-4 py-3">
-                  <Link href={`/portal/applications/${r.code}`} className="font-extrabold text-brand-indigo">
+                  <Link href={`/portal/applications/${r.code}`} className="font-extrabold text-brand-heading">
                     {r.code}
                   </Link>
                 </td>

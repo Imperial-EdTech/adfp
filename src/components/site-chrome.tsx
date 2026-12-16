@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PARTNER_LOGOS } from "@/content/logos";
 import { BagLink } from "@/components/bag";
 import { MobileMenu } from "@/components/mobile-menu";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
   { href: "/how-it-works", label: "How it works" },
@@ -14,16 +15,16 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-brand-line bg-white/80 backdrop-blur-xl">
+    <header className="site-header sticky top-0 z-40 border-b border-brand-line bg-surface/80 backdrop-blur-xl">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-indigo">
+        <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-heading">
           ADFP
         </Link>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-x-6 text-sm font-semibold text-brand-body">
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="transition-colors hover:text-brand-indigo">
+                <Link href={n.href} className="transition-colors hover:text-brand-heading">
                   {n.label}
                 </Link>
               </li>
@@ -31,7 +32,8 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <Link href="/account" className="hidden text-sm font-bold text-brand-indigo md:inline">
+          <ThemeToggle />
+          <Link href="/account" className="hidden text-sm font-bold text-brand-heading md:inline">
             Log in
           </Link>
           <span className="hidden sm:inline">
@@ -46,6 +48,7 @@ export function SiteHeader() {
           <MobileMenu items={NAV} />
         </div>
       </div>
+      <div aria-hidden className="scroll-progress" />
     </header>
   );
 }
@@ -67,6 +70,7 @@ const FOOTER_COLUMNS = [
       { href: "/organisations", label: "For organisations" },
       { href: "/champions", label: "Become a Champion" },
       { href: "/faq", label: "FAQ" },
+      { href: "/#support", label: "Technical support" },
       { href: "/help", label: "Help and contact" },
     ],
   },

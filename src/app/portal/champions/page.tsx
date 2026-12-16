@@ -13,12 +13,12 @@ export default async function ChampionsAdminPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
-      <h1 className="text-3xl font-extrabold text-brand-indigo">Champions</h1>
+      <h1 className="text-3xl font-extrabold text-brand-heading">Champions</h1>
       <p className="mt-2 max-w-2xl text-brand-body">
         People who help others sign up. A Champion’s code works only while they are active; applications that use it are
         counted as their referrals.
       </p>
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-line bg-white">
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-line bg-surface">
         <table className="w-full min-w-[760px] text-left text-sm">
           <thead className="bg-brand-soft text-brand-muted">
             <tr>

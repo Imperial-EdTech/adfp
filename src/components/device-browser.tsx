@@ -90,7 +90,7 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
 
   const radioRow = (checked: boolean) =>
     `flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm font-bold transition ${
-      checked ? "bg-brand-indigo text-white" : "text-brand-ink hover:bg-brand-lilac"
+      checked ? "bg-brand-indigo text-white" : "text-brand-ink hover:bg-brand-lilac-tint"
     }`;
 
   const filters = (
@@ -123,7 +123,7 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
         In stock only
       </label>
       {filtered && (
-        <button type="button" onClick={reset} className="w-fit text-sm font-extrabold text-brand-red">
+        <button type="button" onClick={reset} className="w-fit text-sm font-extrabold text-brand-red-ink">
           Clear all filters
         </button>
       )}
@@ -140,19 +140,19 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search devices, e.g. laptop, 4G, teaching"
           aria-label="Search devices"
-          className="w-full rounded-full border-2 border-brand-line bg-white py-3 pl-10 pr-4 text-base"
+          className="w-full rounded-full border-2 border-brand-line bg-surface py-3 pl-10 pr-4 text-base"
         />
       </div>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[240px_1fr]">
         <aside aria-label="Filters">
-          <details className="rounded-2xl border border-brand-line bg-white p-4 lg:hidden">
-            <summary className="cursor-pointer font-extrabold text-brand-indigo">
+          <details className="rounded-2xl border border-brand-line bg-surface p-4 lg:hidden">
+            <summary className="cursor-pointer font-extrabold text-brand-heading">
               Filters{filtered ? " (on)" : ""}
             </summary>
             <div className="mt-4">{filters}</div>
           </details>
-          <div className="sticky top-24 hidden rounded-2xl border border-brand-line bg-white p-5 lg:block">{filters}</div>
+          <div className="sticky top-24 hidden rounded-2xl border border-brand-line bg-surface p-5 lg:block">{filters}</div>
         </aside>
 
         <section aria-label="Devices">
@@ -163,7 +163,7 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
             </p>
             <label className="flex items-center gap-2 text-sm font-bold text-brand-body">
               Sort by
-              <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-xl border-2 border-brand-line bg-white px-3 py-2 font-normal">
+              <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-xl border-2 border-brand-line bg-surface px-3 py-2 font-normal">
                 {SORTS.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.label}
@@ -174,7 +174,7 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
           </div>
 
           {shown.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-brand-line bg-white p-10 text-center">
+            <div className="rounded-3xl border border-dashed border-brand-line bg-surface p-10 text-center">
               <h2 className="text-xl font-extrabold text-brand-ink">No devices match</h2>
               <p className="mt-2 text-brand-body">Try a different search or clear the filters.</p>
               <button type="button" onClick={reset} className="mt-4 rounded-full bg-brand-indigo px-6 py-3 font-extrabold text-white">

@@ -47,7 +47,7 @@ export function PublicForm({
 
   if (result?.ok) {
     return (
-      <div role="status" className="flex flex-col gap-2 rounded-3xl border border-brand-line bg-white p-6">
+      <div role="status" className="flex flex-col gap-2 rounded-3xl border border-brand-line bg-surface p-6">
         <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-teal text-2xl font-extrabold text-white">
           ✓
         </span>
@@ -59,7 +59,7 @@ export function PublicForm({
 
   return (
     // method="post": if scripts have not loaded, a submit must never put personal details in the URL.
-    <form method="post" onSubmit={submit} className="flex max-w-xl flex-col gap-4 rounded-3xl border border-brand-line bg-white p-6">
+    <form method="post" onSubmit={submit} className="flex max-w-xl flex-col gap-4 rounded-3xl border border-brand-line bg-surface p-6">
       {fields.map((f) => (
         <label key={f.name} className="flex flex-col gap-1 text-sm font-bold">
           {f.label}
@@ -87,7 +87,7 @@ export function PublicForm({
         </label>
       </div>
       {result && !result.ok && (
-        <p role="alert" className="text-sm font-bold text-brand-red">
+        <p role="alert" className="text-sm font-bold text-brand-red-ink">
           Please check your details. Phone numbers must be Nigerian mobiles, for example 0803 118 2290.
         </p>
       )}

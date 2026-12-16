@@ -30,7 +30,7 @@ async function Confirmation({ searchParams }: Props) {
 
   if (!summary) {
     return (
-      <div className="rounded-3xl border border-brand-line bg-white p-8">
+      <div className="rounded-3xl border border-brand-line bg-surface p-8">
         <h1 className="text-2xl font-extrabold">We couldn’t find that application</h1>
         <p className="mt-2 text-brand-body">Check the code in your message, or start a new application.</p>
         <div className="mt-5">
@@ -53,7 +53,7 @@ async function Confirmation({ searchParams }: Props) {
   ];
 
   return (
-    <div className="rounded-3xl border border-brand-line bg-white p-8">
+    <div className="rounded-3xl border border-brand-line bg-surface p-8">
       <ClearApplication />
       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-teal text-3xl font-extrabold text-white" aria-hidden>
         ✓

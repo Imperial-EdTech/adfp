@@ -98,14 +98,14 @@ function PhotoField({ initialUrl }: { initialUrl: string | null }) {
         )}
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={choose} disabled={pending} className="text-sm font-normal" />
         {url && (
-          <button type="button" onClick={() => setUrl(null)} className="text-sm font-extrabold text-brand-red">
+          <button type="button" onClick={() => setUrl(null)} className="text-sm font-extrabold text-brand-red-ink">
             Remove photo
           </button>
         )}
         {pending && <span className="text-sm font-bold text-brand-muted">Uploading…</span>}
       </div>
       {error && (
-        <span role="alert" className="text-xs font-bold text-brand-red">
+        <span role="alert" className="text-xs font-bold text-brand-red-ink">
           {error}
         </span>
       )}
@@ -193,7 +193,7 @@ function DetailsFields({ d }: { d?: DeviceDetails }) {
 function Message({ m }: { m: { ok: boolean; text: string } | null }) {
   if (!m) return null;
   return (
-    <p role={m.ok ? "status" : "alert"} className={`text-sm font-bold ${m.ok ? "text-brand-teal" : "text-brand-red"}`}>
+    <p role={m.ok ? "status" : "alert"} className={`text-sm font-bold ${m.ok ? "text-brand-teal-ink" : "text-brand-red-ink"}`}>
       {m.text}
     </p>
   );
@@ -314,12 +314,12 @@ export function DeleteDeviceButton({ deviceId, name }: { deviceId: string; name:
             else setError(res.message ?? "That did not work.");
           });
         }}
-        className="font-extrabold text-brand-red disabled:opacity-50"
+        className="font-extrabold text-brand-red-ink disabled:opacity-50"
       >
         {pending ? "Deleting…" : "Delete"}
       </button>
       {error && (
-        <span role="alert" className="max-w-64 text-right text-xs font-bold text-brand-red">
+        <span role="alert" className="max-w-64 text-right text-xs font-bold text-brand-red-ink">
           {error}
         </span>
       )}
@@ -353,7 +353,7 @@ export function AvailabilitySelect({ deviceId, price }: { deviceId: string; pric
         <option value="coming_soon">Coming soon</option>
       </select>
       {error && (
-        <span role="alert" className="text-xs font-bold text-brand-red">
+        <span role="alert" className="text-xs font-bold text-brand-red-ink">
           {error}
         </span>
       )}

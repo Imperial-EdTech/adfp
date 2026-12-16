@@ -34,10 +34,10 @@ export function EligibilityQuiz() {
   const pct = Math.round(((qi + (picked ? 1 : 0)) / QUESTIONS.length) * 100);
 
   return (
-    <div className="overflow-hidden rounded-3xl bg-white md:grid md:grid-cols-[minmax(0,420px)_1fr]">
+    <div className="overflow-hidden rounded-3xl bg-surface md:grid md:grid-cols-[minmax(0,420px)_1fr]">
       <div className="relative hidden min-h-64 bg-brand-teal-tint md:block">
         <Image src={`/images/${q.photo}.webp`} alt="" fill sizes="420px" className="object-cover" priority />
-        <p className="absolute inset-x-4 bottom-4 rounded-xl bg-brand-ink/85 p-3 text-sm text-white">{q.caption}</p>
+        <p className="absolute inset-x-4 bottom-4 rounded-xl bg-brand-indigo-dark/85 p-3 text-sm text-white">{q.caption}</p>
       </div>
       <div className="flex flex-col gap-5 p-6 sm:p-10">
         <div>
@@ -82,11 +82,11 @@ export function EligibilityQuiz() {
         </div>
         <div className="mt-2 flex items-center justify-between">
           {qi === 0 ? (
-            <Link href="/" className="font-extrabold text-brand-indigo">
+            <Link href="/" className="font-extrabold text-brand-heading">
               ← Back to home
             </Link>
           ) : (
-            <button type="button" onClick={() => updateApply({ question: qi - 1 })} className="font-extrabold text-brand-indigo">
+            <button type="button" onClick={() => updateApply({ question: qi - 1 })} className="font-extrabold text-brand-heading">
               ← Back
             </button>
           )}
@@ -113,8 +113,8 @@ function Result({ answers, onRestart }: { answers: Answers; onRestart: () => voi
     ["State", answerLabel("state", answers.state)],
   ];
   return (
-    <div className="pop rounded-3xl bg-white p-6 sm:p-10">
-      <span className="rounded-full bg-brand-teal-tint px-3 py-1 text-sm font-extrabold text-brand-teal">✓ You may qualify</span>
+    <div className="pop rounded-3xl bg-surface p-6 sm:p-10">
+      <span className="rounded-full bg-brand-teal-tint px-3 py-1 text-sm font-extrabold text-brand-teal-ink">✓ You may qualify</span>
       <h2 className="mt-4 text-3xl font-extrabold text-brand-ink">Good news. There’s a way for you to get a device.</h2>
       <dl className="mt-6 divide-y divide-brand-line">
         {rows.map(([k, v]) => (
@@ -129,7 +129,7 @@ function Result({ answers, onRestart }: { answers: Answers; onRestart: () => voi
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <ButtonLink href="/devices">Choose my device →</ButtonLink>
-        <button type="button" onClick={onRestart} className="rounded-full border-2 border-brand-line px-6 py-3 font-extrabold text-brand-indigo">
+        <button type="button" onClick={onRestart} className="rounded-full border-2 border-brand-line px-6 py-3 font-extrabold text-brand-heading">
           Start again
         </button>
       </div>
@@ -155,7 +155,7 @@ function Waitlist({ onRestart }: { onRestart: () => void }) {
   }
 
   return (
-    <div className="rounded-3xl bg-white p-6 sm:p-10">
+    <div className="rounded-3xl bg-surface p-6 sm:p-10">
       <span className="rounded-full bg-brand-sand px-3 py-1 text-sm font-extrabold text-brand-ink">Coming to your state</span>
       <h2 className="mt-4 text-3xl font-extrabold text-brand-ink">ADFP isn’t in your state yet, but it’s coming.</h2>
       <p className="mt-3 max-w-xl text-brand-body">
@@ -179,7 +179,7 @@ function Waitlist({ onRestart }: { onRestart: () => void }) {
             </label>
           ))}
           {state === "error" && (
-            <p role="alert" className="text-sm font-bold text-brand-red">
+            <p role="alert" className="text-sm font-bold text-brand-red-ink">
               Please check your name and use a Nigerian mobile number, for example 0803 118 2290.
             </p>
           )}
@@ -188,7 +188,7 @@ function Waitlist({ onRestart }: { onRestart: () => void }) {
           </button>
         </form>
       )}
-      <button type="button" onClick={onRestart} className="mt-6 font-extrabold text-brand-indigo">
+      <button type="button" onClick={onRestart} className="mt-6 font-extrabold text-brand-heading">
         Change my answers
       </button>
     </div>

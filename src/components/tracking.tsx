@@ -109,7 +109,7 @@ export function TrackForm() {
         const code = String(new FormData(e.currentTarget).get("code") ?? "").trim();
         if (code) router.push(`/track/${encodeURIComponent(code.toUpperCase())}`);
       }}
-      className="flex max-w-lg flex-col gap-3 rounded-3xl border border-brand-line bg-white p-6"
+      className="flex max-w-lg flex-col gap-3 rounded-3xl border border-brand-line bg-surface p-6"
     >
       <label className="flex flex-col gap-1 text-sm font-bold">
         Application code

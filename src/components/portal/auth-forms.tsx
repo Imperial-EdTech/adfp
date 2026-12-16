@@ -31,7 +31,7 @@ export function LoginForm({ notice }: { notice?: string }) {
         <input name="password" type="password" autoComplete="current-password" required className={portalInput} />
       </label>
       {error && (
-        <p role="alert" className="text-sm font-bold text-brand-red">
+        <p role="alert" className="text-sm font-bold text-brand-red-ink">
           {error}
         </p>
       )}
@@ -70,7 +70,7 @@ export function MfaCodeForm() {
         className="w-48 rounded-xl border-2 border-brand-line px-3 py-2 text-2xl font-extrabold tracking-widest"
       />
       {error && (
-        <p role="alert" className="text-sm font-bold text-brand-red">
+        <p role="alert" className="text-sm font-bold text-brand-red-ink">
           {error}
         </p>
       )}
@@ -141,7 +141,7 @@ export function EnrolPanel() {
         </form>
       )}
       {error && (
-        <p role="alert" className="text-sm font-bold text-brand-red">
+        <p role="alert" className="text-sm font-bold text-brand-red-ink">
           {error}
         </p>
       )}

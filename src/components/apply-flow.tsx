@@ -31,7 +31,7 @@ const DELIVERY_OPTIONS = [
 
 const PAYDAYS = ["25th of the month", "26th of the month", "27th of the month", "28th of the month", "Last working day"];
 
-const card = "card-soft rounded-3xl border border-brand-line bg-white p-6";
+const card = "card-soft rounded-3xl border border-brand-line bg-surface p-6";
 const btnPrimary = "btn inline-block rounded-full bg-brand-red px-6 py-3 font-extrabold text-white hover:bg-brand-red-dark disabled:opacity-50";
 const input = "w-full rounded-xl border-2 border-brand-line px-3 py-2 font-normal";
 
@@ -107,13 +107,13 @@ export function ApplyFlow({
 
 export function ApplyStepsBar({ current }: { current: number }) {
   return (
-    <nav aria-label="Application progress" className="sticky top-16 z-30 border-b border-brand-line bg-white/95 px-5 py-3 backdrop-blur">
+    <nav aria-label="Application progress" className="sticky top-16 z-30 border-b border-brand-line bg-surface/95 px-5 py-3 backdrop-blur">
       <ol className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
         {STEPS.map((st, i) => (
           <li
             key={st.id}
             aria-current={i === current ? "step" : undefined}
-            className={`flex items-center gap-2 ${i === current ? "text-brand-indigo" : i < current ? "text-brand-teal" : "text-brand-muted"}`}
+            className={`flex items-center gap-2 ${i === current ? "text-brand-heading" : i < current ? "text-brand-teal-ink" : "text-brand-muted"}`}
           >
             <span
               className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold transition-colors ${
@@ -197,7 +197,7 @@ function ReviewStep({ s, chosen, q, points, signedIn }: { s: ApplyState; chosen:
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-3xl font-extrabold text-brand-ink">Review your application</h1>
-        <Link href="/devices" className="font-extrabold text-brand-indigo">
+        <Link href="/devices" className="font-extrabold text-brand-heading">
           + Add another device
         </Link>
       </div>
@@ -216,11 +216,11 @@ function ReviewStep({ s, chosen, q, points, signedIn }: { s: ApplyState; chosen:
                 Full price <b className="text-brand-ink">{formatNaira(q?.lines.find((l) => l.deviceId === d.id)?.priceNaira ?? 0)}</b>
               </p>
             )}
-            <b className="text-lg text-brand-indigo">
+            <b className="text-lg text-brand-heading">
               {formatNaira(q?.lines.find((l) => l.deviceId === d.id)?.monthlyNaira ?? 0)}
               <span className="text-xs text-brand-muted"> /month</span>
             </b>
-            <button type="button" onClick={() => toggleDevice(d.id)} className="block text-sm font-bold text-brand-red">
+            <button type="button" onClick={() => toggleDevice(d.id)} className="block text-sm font-bold text-brand-red-ink">
               Remove
             </button>
           </div>
@@ -289,7 +289,7 @@ function ReviewStep({ s, chosen, q, points, signedIn }: { s: ApplyState; chosen:
       </fieldset>
 
       <div className="flex items-center justify-between">
-        <Link href="/devices" className="font-extrabold text-brand-indigo">
+        <Link href="/devices" className="font-extrabold text-brand-heading">
           ← Back to devices
         </Link>
         {s.delivery !== "home" && !s.locationId ? (
@@ -309,7 +309,7 @@ function ReviewStep({ s, chosen, q, points, signedIn }: { s: ApplyState; chosen:
       {!signedIn && (
         <p className="-mt-2 text-right text-sm text-brand-muted">
           Already have an account?{" "}
-          <Link href="/login?next=%2Fapply%2Fdetails" className="font-extrabold text-brand-indigo">
+          <Link href="/login?next=%2Fapply%2Fdetails" className="font-extrabold text-brand-heading">
             Log in
           </Link>
         </p>
@@ -332,7 +332,7 @@ function Field({
       {label}
       {children}
       {error && (
-        <span role="alert" className="text-xs font-bold text-brand-red">
+        <span role="alert" className="text-xs font-bold text-brand-red-ink">
           {error}
         </span>
       )}
@@ -475,7 +475,7 @@ function DetailsStep({ s, employers }: { s: ApplyState; employers: Employer[] })
       </div>
 
       <div className="flex items-center justify-between">
-        <Link href="/apply" className="font-extrabold text-brand-indigo">
+        <Link href="/apply" className="font-extrabold text-brand-heading">
           ← Back
         </Link>
         <button type="submit" className={btnPrimary}>
@@ -513,7 +513,7 @@ function RepaymentStep({ s, q, employers }: { s: ApplyState; q: Quote | null; em
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <b className="text-lg">Monthly deduction from your salary</b>
-              <span className="rounded-full bg-brand-teal-tint px-3 py-1 text-sm font-extrabold text-brand-teal">Recommended</span>
+              <span className="rounded-full bg-brand-teal-tint px-3 py-1 text-sm font-extrabold text-brand-teal-ink">Recommended</span>
             </div>
             <p className="mt-2 text-brand-body">
               {formatNaira(q?.monthlyTotal ?? 0)} is taken from your salary each payday, so you never miss a payment.
@@ -531,7 +531,7 @@ function RepaymentStep({ s, q, employers }: { s: ApplyState; q: Quote | null; em
                 </select>
               </Field>
             </div>
-            <p className="mt-3 text-sm font-bold text-brand-teal">✓ {s.details.employerName} is registered with ADFP</p>
+            <p className="mt-3 text-sm font-bold text-brand-teal-ink">✓ {s.details.employerName} is registered with ADFP</p>
           </>
         ) : (
           <>
@@ -569,14 +569,14 @@ function RepaymentStep({ s, q, employers }: { s: ApplyState; q: Quote | null; em
           </span>
         </label>
         {error && (
-          <p role="alert" className="text-sm font-bold text-brand-red">
+          <p role="alert" className="text-sm font-bold text-brand-red-ink">
             {error}
           </p>
         )}
       </fieldset>
 
       <div className="flex items-center justify-between">
-        <Link href="/apply/details" className="font-extrabold text-brand-indigo">
+        <Link href="/apply/details" className="font-extrabold text-brand-heading">
           ← Back
         </Link>
         <button type="submit" className={btnPrimary}>
@@ -648,12 +648,12 @@ function LotusStep({ s, chosen }: { s: ApplyState; chosen: Device[] }) {
           {pending ? "Sending…" : "Send my application →"}
         </button>
         {error && (
-          <p role="alert" className="text-sm font-bold text-brand-red">
+          <p role="alert" className="text-sm font-bold text-brand-red-ink">
             {error}
           </p>
         )}
       </div>
-      <Link href="/apply/repayment" className="font-extrabold text-brand-indigo">
+      <Link href="/apply/repayment" className="font-extrabold text-brand-heading">
         ← Back
       </Link>
     </div>

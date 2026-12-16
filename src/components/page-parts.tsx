@@ -9,8 +9,8 @@ export function PageHead({ kicker, title, intro }: { kicker: string; title: stri
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
       <div aria-hidden className="drift pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand-teal-tint blur-3xl" />
       <div className="relative mx-auto max-w-6xl">
-        <p className="rise text-sm font-extrabold uppercase tracking-wide text-brand-teal">{kicker}</p>
-        <h1 className="rise mt-1 text-3xl font-extrabold text-brand-indigo sm:text-4xl" style={{ "--d": "70ms" } as React.CSSProperties}>{title}</h1>
+        <p className="rise text-sm font-extrabold uppercase tracking-wide text-brand-teal-ink">{kicker}</p>
+        <h1 className="rise mt-1 text-3xl font-extrabold text-brand-heading sm:text-4xl" style={{ "--d": "70ms" } as React.CSSProperties}>{title}</h1>
         {intro && <p className="rise mt-3 max-w-2xl text-lg text-brand-body" style={{ "--d": "140ms" } as React.CSSProperties}>{intro}</p>}
       </div>
     </section>
@@ -35,7 +35,10 @@ export function Band({
 
 export function Kicker({ children, color }: { children: React.ReactNode; color?: string }) {
   return (
-    <span className="text-sm font-extrabold uppercase tracking-wide" style={{ color: color ?? "var(--color-brand-teal)" }}>
+    <span
+      className="accent-text text-sm font-extrabold uppercase tracking-wide"
+      style={{ "--accent": color ?? "var(--teal-ink)" } as React.CSSProperties}
+    >
       {children}
     </span>
   );
@@ -54,7 +57,7 @@ export function ButtonLink({
     red: "btn bg-brand-red text-white hover:bg-brand-red-dark",
     indigo: "btn btn-indigo bg-brand-indigo text-white hover:bg-brand-indigo-dark",
     teal: "btn btn-teal bg-brand-teal text-white",
-    line: "border-2 border-brand-line bg-white text-brand-indigo hover:border-brand-indigo",
+    line: "border-2 border-brand-line bg-surface text-brand-heading hover:border-brand-indigo",
   }[variant];
   return (
     <Link href={href} className={`inline-block rounded-full px-6 py-3 font-extrabold transition active:scale-95 ${styles}`}>
@@ -63,18 +66,19 @@ export function ButtonLink({
   );
 }
 
-export function FaqList({ limit }: { limit?: number }) {
+/** Questions that open one at a time: `name` makes the browser close the others. */
+export function FaqList({ limit, items = FAQ }: { limit?: number; items?: typeof FAQ }) {
   return (
     <div className="flex flex-col gap-3">
-      {FAQ.slice(0, limit).map((item) => (
-        <details key={item.q} className="group rounded-2xl border border-brand-line bg-white p-5 transition-shadow open:shadow-md hover:border-brand-indigo/40">
+      {items.slice(0, limit).map((item) => (
+        <details key={item.q} name="faq" className="faq group rounded-2xl border border-brand-line bg-surface p-5 transition-shadow open:border-brand-teal open:shadow-md hover:border-brand-teal">
           <summary className="cursor-pointer list-none font-extrabold text-brand-ink marker:content-none">
             <span className="flex items-center justify-between gap-4">
               {item.q}
-              <span aria-hidden className="text-brand-teal transition group-open:rotate-45">+</span>
+              <span aria-hidden className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-brand-teal-tint text-brand-teal-ink transition group-open:rotate-45">+</span>
             </span>
           </summary>
-          <p className="mt-3 leading-relaxed text-brand-body">{item.a}</p>
+          <p className="pt-3 leading-relaxed text-brand-body">{item.a}</p>
         </details>
       ))}
     </div>
@@ -87,7 +91,7 @@ export function PartnerCards() {
       {PARTNERS.map((p) => (
         <article
           key={p.name}
-          className="lift flex flex-col gap-4 rounded-3xl border border-brand-line bg-white p-6"
+          className="lift flex flex-col gap-4 rounded-3xl border border-brand-line bg-surface p-6"
         >
           {(() => {
             const logo = PARTNER_LOGOS.find((l) => l.name === p.name);
@@ -97,8 +101,8 @@ export function PartnerCards() {
           })()}
           <h3 className="text-xl font-extrabold text-brand-ink">{p.name}</h3>
           <span
-            className="w-fit rounded-full px-3 py-1 text-sm font-extrabold"
-            style={{ background: p.tint, color: p.color }}
+            className="tint-bg accent-text w-fit rounded-full px-3 py-1 text-sm font-extrabold"
+            style={{ "--tint": p.tint, "--accent": p.color } as React.CSSProperties}
           >
             {p.role}
           </span>
@@ -106,7 +110,7 @@ export function PartnerCards() {
           <ul className="flex flex-col gap-2 text-sm text-brand-body">
             {p.points.map((b) => (
               <li key={b} className="flex gap-2">
-                <span aria-hidden style={{ color: p.color }}>✓</span>
+                <span aria-hidden className="accent-text" style={{ "--accent": p.color } as React.CSSProperties}>✓</span>
                 {b}
               </li>
             ))}

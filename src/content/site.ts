@@ -4,38 +4,58 @@
  * brackets until the partner has answered.
  */
 
-export const FAQ: { q: string; a: string }[] = [
+export const FAQ_TOPICS = ["Applying", "Paying", "Your device", "Support", "Your data"] as const;
+
+export const FAQ: { topic: (typeof FAQ_TOPICS)[number]; q: string; a: string }[] = [
   {
+    topic: "Applying",
     q: "Who can apply?",
     a: "Working Nigerians in every sector. The eligibility check tells you in two minutes.",
   },
   {
+    topic: "Paying",
     q: "How do repayments work?",
     a: "A fixed amount each month. Self-employed people pay by direct debit. Salaried people repay through salary deduction.",
   },
   {
+    topic: "Your device",
     q: "What comes with my device?",
     a: "Your device is set up by IET and comes with a 1-year warranty. To activate your SIM, go to the nearest T2 Mobile outlet. [Confirm warranty terms.]",
   },
   {
+    topic: "Your data",
     q: "Is my data safe?",
     a: "We collect only what we need, with your consent. We never store your BVN, ID or bank details.",
   },
   {
+    topic: "Applying",
     q: "Do I need collateral or a guarantor?",
     a: "No. LOTUS Bank makes its decision from your application and repayment route. [Confirm with LOTUS Bank.]",
   },
   {
+    topic: "Paying",
     q: "What if I leave my job?",
     a: "The device stays yours. LOTUS Bank agrees another way to pay, such as direct debit. [Confirm wording with LOTUS Bank.]",
   },
   {
+    topic: "Your device",
     q: "How long does delivery take?",
     a: "Usually 3 to 5 working days after approval, or collect from a LOTUS branch. [Confirm delivery times.]",
   },
   {
+    topic: "Paying",
     q: "Can I pay off early?",
     a: "Yes, at any time. [Confirm early repayment terms with LOTUS Bank.]",
+  },
+  {
+    topic: "Support",
+    q: "My device has a problem. What do I do?",
+    a: "Send us a message on the Help page and choose “Device problem or warranty”. Your device has a 1-year warranty with local repairs. [Confirm warranty terms.]",
+  },
+  {
+    topic: "Support",
+    q: "When can I reach support?",
+    a: "Monday to Saturday, 8am to 6pm. We reply to messages within one working day.",
   },
 ];
 
@@ -44,18 +64,6 @@ export const HOME_STEPS = [
   { n: "02", title: "Pick your device", body: "See your monthly price upfront.", note: "Prices shown first", bg: "#FFEDE3", fg: "#C2410C" },
   { n: "03", title: "Get approved", body: "We confirm by phone. LOTUS Bank decides.", note: "No collateral", bg: "#E3F6F4", fg: "#0B6466" },
   { n: "04", title: "Collect it, ready to use", body: "Delivered to you, or collected from a LOTUS branch.", note: "Set up and ready", bg: "#FFF1D6", fg: "#9A5B00" },
-];
-
-export const SECTORS: { label: string; bg: string; fg: string }[] = [
-  { label: "SMEs and traders", bg: "#FFEDE3", fg: "#9A3412" },
-  { label: "Creators and freelancers", bg: "#FFF1D6", fg: "#7A4A00" },
-  { label: "Riders and drivers", bg: "#E6F2FB", fg: "#1D4F7A" },
-  { label: "Factory workers and artisans", bg: "#FDE8EC", fg: "#9F1239" },
-  { label: "Office and company staff", bg: "#EFEBFF", fg: "#22128C" },
-  { label: "Health workers", bg: "#E3F6F4", fg: "#0B6466" },
-  { label: "Teachers", bg: "#E9F6E5", fg: "#2F6B1F" },
-  { label: "University staff", bg: "#F3E8FB", fg: "#6B2A86" },
-  { label: "Public servants", bg: "#F1F0F5", fg: "#3A3553" },
 ];
 
 export const PARTNERS = [

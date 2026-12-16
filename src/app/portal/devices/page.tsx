@@ -12,14 +12,14 @@ export default async function DevicesAdminPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
-      <h1 className="text-3xl font-extrabold text-brand-indigo">Devices and prices</h1>
+      <h1 className="text-3xl font-extrabold text-brand-heading">Devices and prices</h1>
       <p className="mt-2 max-w-2xl text-brand-body">
         Add, edit, hide or delete devices, and change what is in stock. Changing a price keeps the old one as history.
         The 12 and 18 month amounts are derived from the 24-month figure until LOTUS Bank confirms its rates.
       </p>
 
       <details className={`${portalCard} mt-6`}>
-        <summary className="cursor-pointer text-lg font-extrabold text-brand-indigo">+ Add a device</summary>
+        <summary className="cursor-pointer text-lg font-extrabold text-brand-heading">+ Add a device</summary>
         <div className="mt-4">
           <AddDeviceForm />
         </div>
@@ -50,7 +50,7 @@ export default async function DevicesAdminPage() {
             </div>
             <PriceForm deviceId={d.id} price={d.price} />
             <details className="mt-4 border-t border-brand-line pt-4">
-              <summary className="cursor-pointer font-extrabold text-brand-indigo">Edit details, photo and specifications</summary>
+              <summary className="cursor-pointer font-extrabold text-brand-heading">Edit details, photo and specifications</summary>
               <div className="mt-4">
                 <EditDeviceForm
                   deviceId={d.id}

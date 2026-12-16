@@ -13,7 +13,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand-line text-brand-indigo"
+        className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand-line text-brand-heading"
       >
         <span aria-hidden className="text-xl leading-none">{open ? "×" : "☰"}</span>
       </button>
@@ -21,7 +21,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="absolute inset-x-0 top-full border-b border-brand-line bg-white px-5 py-4 shadow-lg"
+          className="absolute inset-x-0 top-full border-b border-brand-line bg-surface px-5 py-4 shadow-lg"
         >
           <ul className="flex flex-col gap-1">
             {items.map((n) => (
@@ -32,7 +32,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
               </li>
             ))}
             <li>
-              <Link href="/account" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 font-bold text-brand-indigo hover:bg-brand-soft">
+              <Link href="/account" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 font-bold text-brand-heading hover:bg-brand-soft">
                 Log in
               </Link>
             </li>

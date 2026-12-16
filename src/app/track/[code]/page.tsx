@@ -29,10 +29,10 @@ async function Result({ params }: Props) {
 
   if (!app) {
     return (
-      <div className="rounded-3xl border border-brand-line bg-white p-8">
+      <div className="rounded-3xl border border-brand-line bg-surface p-8">
         <h2 className="text-xl font-extrabold">We couldn’t find that code</h2>
         <p className="mt-2 text-brand-body">Check it for typos. It looks like ADFP-7Q3K9X.</p>
-        <Link href="/track" className="mt-4 inline-block font-extrabold text-brand-indigo">
+        <Link href="/track" className="mt-4 inline-block font-extrabold text-brand-heading">
           Try again
         </Link>
       </div>
@@ -45,7 +45,7 @@ async function Result({ params }: Props) {
       <ApplicationProgress app={app} />
       <p className="text-sm text-brand-muted">
         This page updates by itself. Hi {app.firstName}: to see your repayments,{" "}
-        <Link href="/login" className="font-extrabold text-brand-indigo">
+        <Link href="/login" className="font-extrabold text-brand-heading">
           log in to your account
         </Link>
         .

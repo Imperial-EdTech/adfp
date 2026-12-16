@@ -10,7 +10,7 @@ export default async function TeamPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
-      <h1 className="text-3xl font-extrabold text-brand-indigo">Team</h1>
+      <h1 className="text-3xl font-extrabold text-brand-heading">Team</h1>
       <p className="mt-2 max-w-2xl text-brand-body">
         Each partner role can do only its own step: LOTUS decides, IET sets up
         and delivers, T2 desk staff handle SIM activation.
@@ -18,7 +18,7 @@ export default async function TeamPage() {
       <div className="mt-6">
         <CreateStaffForm />
       </div>
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-line bg-white">
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-line bg-surface">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-brand-soft text-brand-muted">
             <tr>

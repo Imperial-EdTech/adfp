@@ -35,12 +35,12 @@ export function RowAction<A>({
             else setError(res.message ?? "That did not work.");
           })
         }
-        className={`font-extrabold disabled:opacity-50 ${tone === "danger" ? "text-brand-red" : "text-brand-indigo"}`}
+        className={`font-extrabold disabled:opacity-50 ${tone === "danger" ? "text-brand-red-ink" : "text-brand-heading"}`}
       >
         {label}
       </button>
       {error && (
-        <span role="alert" className="text-xs font-bold text-brand-red">
+        <span role="alert" className="text-xs font-bold text-brand-red-ink">
           {error}
         </span>
       )}

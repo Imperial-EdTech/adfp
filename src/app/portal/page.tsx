@@ -19,11 +19,11 @@ export default async function PortalHome({ searchParams }: Props) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
       {error === "forbidden" && (
-        <p role="alert" className="mb-4 rounded-xl bg-brand-red-tint p-3 font-bold text-brand-red">
+        <p role="alert" className="mb-4 rounded-xl bg-brand-red-tint p-3 font-bold text-brand-red-ink">
           Your role cannot open that page.
         </p>
       )}
-      <h1 className="text-3xl font-extrabold text-brand-indigo">Welcome, {session.displayName}</h1>
+      <h1 className="text-3xl font-extrabold text-brand-heading">Welcome, {session.displayName}</h1>
       <p className="mt-1 text-brand-body">{ROLE_LABELS[session.role]}</p>
 
       <section aria-labelledby="queue" className={`${portalCard} mt-6`}>
@@ -37,7 +37,7 @@ export default async function PortalHome({ searchParams }: Props) {
             {mine.slice(0, 8).map((r) => (
               <li key={r.code} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <span>
-                  <Link href={`/portal/applications/${r.code}`} className="font-extrabold text-brand-indigo">
+                  <Link href={`/portal/applications/${r.code}`} className="font-extrabold text-brand-heading">
                     {r.code}
                   </Link>{" "}
                   · {r.customerName} · {r.devices}
@@ -67,7 +67,7 @@ export default async function PortalHome({ searchParams }: Props) {
           ))}
         </dl>
         <p className="mt-4">
-          <Link href="/portal/applications" className="font-extrabold text-brand-indigo">
+          <Link href="/portal/applications" className="font-extrabold text-brand-heading">
             View all applications →
           </Link>
         </p>

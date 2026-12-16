@@ -1,21 +1,40 @@
 import { Band, ButtonLink, FaqList, Kicker } from "@/components/page-parts";
-import { PartnerMarquee } from "@/components/partner-marquee";
 import { DeviceCard } from "@/components/device-card";
 import { Reveal } from "@/components/reveal";
-import { HOME_STEPS, SECTORS } from "@/content/site";
-import { formatNaira } from "@/domain/pricing";
+import { Carousel } from "@/components/carousel";
+import { PricePicker } from "@/components/price-picker";
+import { DeviceShowcase } from "@/components/device-showcase";
+import { StepTabs } from "@/components/step-tabs";
+import { AudienceShowcase } from "@/components/audience-showcase";
+import { JoinTabs } from "@/components/join-tabs";
+import { PARTNER_LOGOS } from "@/content/logos";
 import { monthlyByPeriod } from "@/domain/device";
 import { listDevices } from "@/server/services/catalogue";
 import Image from "next/image";
 import Link from "next/link";
 
+const INCLUDED = [
+  { big: "1", title: "Year warranty", line: "Local repairs and support.", fg: "#C8102E" },
+  { big: "IET", title: "Set-up included", line: "Windows, updates and apps installed.", fg: "#C2410C" },
+  { big: "0", title: "Collateral needed", line: "No guarantor either.", fg: "#0B6466" },
+  { big: "SIM", title: "Help getting connected", line: "Activate your SIM at your nearest T2 Mobile outlet.", fg: "#9A5B00" },
+  { big: "✓", title: "Delivery or collection", line: "Delivered to you, or collected from a LOTUS branch.", fg: "#22128C" },
+  { big: "?", title: "A person to talk to", line: "Monday to Saturday, 8am to 6pm.", fg: "#1D4F7A" },
+];
+
+const SUPPORT = [
+  ["Set up before you get it", "Windows, updates and apps installed."],
+  ["Repairs under warranty", "1-year warranty with local repairs. [Confirm warranty terms.]"],
+  ["Help when you ask", "Send a message and we reply within one working day."],
+];
+
 export default async function Home() {
   const devices = await listDevices();
   const featured = devices.slice(0, 4);
-  const lowest = devices
-    .map((d) => monthlyByPeriod(d)?.[24])
-    .filter((m): m is number => typeof m === "number" && m > 0)
-    .sort((a, b) => a - b)[0];
+  const priced = devices.flatMap((d) => {
+    const monthly = monthlyByPeriod(d);
+    return monthly ? [{ id: d.id, name: d.name, monthly }] : [];
+  });
 
   return (
     <main className="flex-1">
@@ -26,11 +45,11 @@ export default async function Home() {
         <div aria-hidden className="drift pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-brand-orange-tint blur-3xl" style={{ animationDelay: "-6s" }} />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div className="flex flex-col gap-6">
-            <span className="rise w-fit rounded-full bg-brand-teal-tint px-3 py-1 text-sm font-extrabold text-brand-teal">
+            <span className="rise w-fit rounded-full bg-brand-teal-tint px-3 py-1 text-sm font-extrabold text-brand-teal-ink">
               Open to working Nigerians
             </span>
-            <h1 className="rise max-w-3xl text-4xl font-extrabold tracking-tight text-brand-indigo sm:text-6xl" style={{ "--d": "80ms" } as React.CSSProperties}>
-              Get the device you need now. Pay <span className="text-brand-red">small-small</span> every month.
+            <h1 className="rise max-w-3xl text-4xl font-extrabold tracking-tight text-brand-heading sm:text-6xl" style={{ "--d": "80ms" } as React.CSSProperties}>
+              Get the device you need now. Pay <span className="text-brand-red-ink">small-small</span> every month.
             </h1>
             <p className="rise max-w-2xl text-lg text-brand-body" style={{ "--d": "160ms" } as React.CSSProperties}>
               A phone, tablet or laptop, set up and ready to use. Pay monthly.
@@ -43,37 +62,23 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="pop relative mx-auto h-80 w-full max-w-md sm:h-[28rem] lg:max-w-none" style={{ "--d": "200ms" } as React.CSSProperties}>
-            <div className="relative h-full overflow-hidden rounded-[2rem] shadow-2xl shadow-brand-indigo/20">
-              <Image
-                src="/images/office.webp"
-                alt="Three women working on laptops around an office table"
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-cover"
-              />
-            </div>
-            {lowest && (
-              <div className="float absolute -left-3 bottom-8 rounded-2xl bg-brand-indigo px-5 py-3 text-white shadow-xl sm:-left-8">
-                <span className="block text-xs font-semibold text-brand-lilac">Monthly payments from</span>
-                <span className="text-2xl font-extrabold">{formatNaira(lowest)}</span>
-              </div>
-            )}
-            <div className="float absolute -right-2 top-8 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-xl sm:-right-6" style={{ "--d": "-3s" } as React.CSSProperties}>
-              <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-teal-tint font-extrabold text-brand-teal">✓</span>
-              <span className="text-sm font-extrabold leading-tight text-brand-ink">Set up by IET<br /><span className="font-semibold text-brand-muted">ready on day one</span></span>
-            </div>
+          <div className="pop mx-auto w-full min-w-0 max-w-md lg:max-w-none" style={{ "--d": "200ms" } as React.CSSProperties}>
+            <DeviceShowcase />
           </div>
         </div>
       </section>
 
       {/* Partners */}
-      <section aria-label="Our partners" className="border-y border-brand-line py-8">
-        <Reveal>
-          <p className="mb-4 text-center text-sm font-bold text-brand-body">Three partners, one offer</p>
-          <PartnerMarquee />
-        </Reveal>
+      <section aria-label="Our partners" className="border-y border-brand-line px-5 py-6">
+        <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-around gap-4">
+          {PARTNER_LOGOS.map((l) => (
+            <li key={l.name}>
+              <Link href="/partners" className="flex h-16 items-center rounded-2xl bg-white px-6">
+                <Image src={`/images/${l.file}`} alt={l.name} width={l.w} height={l.h} unoptimized loading="eager" className="h-9 w-auto object-contain" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* How it works */}
@@ -85,39 +90,40 @@ export default async function Home() {
               Four steps to your device.
             </h2>
           </div>
-          <Link href="/how-it-works" className="font-extrabold text-brand-indigo">
+          <Link href="/how-it-works" className="font-extrabold text-brand-heading">
             See the details →
           </Link>
         </div>
-        <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {HOME_STEPS.map((s, i) => (
-            <Reveal as="li" key={s.n} delay={i * 90} className="flex">
-            <div className="lift flex w-full flex-col gap-3 rounded-3xl p-6" style={{ background: s.bg }}>
-              <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl font-extrabold text-white"
-                style={{ background: s.fg }}
-              >
-                {s.n}
-              </span>
-              <h3 className="text-lg font-extrabold text-brand-ink">{s.title}</h3>
-              <p className="text-brand-body">{s.body}</p>
-              <span className="mt-auto text-sm font-extrabold" style={{ color: s.fg }}>
-                {s.note}
-              </span>
-            </div>
-            </Reveal>
-          ))}
-        </ol>
+        <StepTabs />
+      </Band>
+
+      {/* What comes with a device */}
+      <Band className="overflow-hidden bg-brand-soft">
+        <Reveal>
+          <Kicker>Every device comes with</Kicker>
+          <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">More than the box.</h2>
+        </Reveal>
+        <Reveal className="mt-6">
+          <Carousel label="What your device comes with">
+            {INCLUDED.map((c) => (
+              <div key={c.title} className="flex w-full flex-col gap-3 rounded-3xl border border-brand-line bg-surface p-7" style={{ "--accent": c.fg } as React.CSSProperties}>
+                <span className="accent-text text-6xl font-extrabold leading-none">{c.big}</span>
+                <h3 className="text-xl font-extrabold text-brand-ink">{c.title}</h3>
+                <p className="text-brand-body">{c.line}</p>
+              </div>
+            ))}
+          </Carousel>
+        </Reveal>
       </Band>
 
       {/* Devices */}
-      <Band className="bg-brand-soft">
+      <Band>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Kicker color="var(--color-brand-red)">Devices</Kicker>
             <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">Popular devices.</h2>
           </div>
-          <Link href="/devices" className="font-extrabold text-brand-indigo">
+          <Link href="/devices" className="font-extrabold text-brand-heading">
             See all devices →
           </Link>
         </div>
@@ -133,63 +139,54 @@ export default async function Home() {
         </p>
       </Band>
 
-      {/* Guarantees */}
-      <Band>
-        <Reveal>
-          <Kicker>Every device comes with</Kicker>
-        </Reveal>
-        <ul className="mt-6 grid gap-5 md:grid-cols-3">
-          {[
-            ["1", "year warranty", "Local repairs and support.", "#FDE8EC", "#C8102E"],
-            ["IET", "set-up included", "Windows, updates and apps installed.", "#FFEDE3", "#C2410C"],
-            ["0", "collateral needed", "No guarantor either.", "#E3F6F4", "#0B6466"],
-          ].map(([big, title, line, bg, fg], i) => (
-            <Reveal as="li" key={title} delay={i * 90} className="flex">
-              <div className="lift flex w-full items-center gap-5 rounded-3xl p-6" style={{ background: bg }}>
-                <span className="text-5xl font-extrabold leading-none" style={{ color: fg }}>{big}</span>
-                <span>
-                  <b className="block text-lg text-brand-ink">{title}</b>
-                  <span className="text-brand-body">{line}</span>
-                </span>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
-      </Band>
+      {/* Monthly price picker */}
+      {priced.length > 0 && (
+        <Band className="bg-brand-soft">
+          <Reveal>
+            <Kicker color="var(--color-brand-red)">What would I pay?</Kicker>
+            <h2 className="mt-1 mb-6 text-3xl font-extrabold text-brand-ink">See your monthly price.</h2>
+            <PricePicker devices={priced} />
+            <p className="mt-4 text-sm text-brand-muted">Amounts are indicative. LOTUS Bank confirms yours.</p>
+          </Reveal>
+        </Band>
+      )}
+
+      {/* Technical support */}
+      <section id="support" className="scroll-mt-20 px-5 py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
+          <Reveal>
+            <Kicker>Technical support</Kicker>
+            <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">You are not on your own.</h2>
+            <p className="mt-3 text-lg text-brand-body">Imperial EdTech sets up your device and supports it after you get it.</p>
+            <ul className="mt-6 flex flex-col gap-4">
+              {SUPPORT.map(([title, line], i) => (
+                <li key={title} className="flex gap-4">
+                  <span aria-hidden className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-teal font-extrabold text-white">{i + 1}</span>
+                  <span>
+                    <b className="block text-brand-ink">{title}</b>
+                    <span className="text-brand-body">{line}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ButtonLink href="/help" variant="teal">Get technical support</ButtonLink>
+              <ButtonLink href="/faq" variant="line">Read the FAQ</ButtonLink>
+            </div>
+          </Reveal>
+          <Reveal delay={120}>
+            <div className="relative h-80 overflow-hidden rounded-[2rem] shadow-2xl shadow-brand-indigo/20 sm:h-[26rem]">
+              <Image src="/images/factory.webp" alt="Technicians testing computers at a software testing and quality control line" fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* Who it's for */}
-      <Band>
-        <Kicker color="var(--color-brand-orange)">Who it’s for</Kicker>
-        <h2 className="mt-1 max-w-2xl text-3xl font-extrabold text-brand-ink">
-          Built for everyone who works.
-        </h2>
-        <p className="mt-3 max-w-2xl text-lg text-brand-body">
-          Salaried or self-employed. If you earn a regular income, there is a way to repay.
-        </p>
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[
-            ["teacher.webp", "A teacher in front of her class", "Teachers and lecturers"],
-            ["man.webp", "A young man working on a laptop", "Office and company staff"],
-            ["creator.webp", "A smiling man holding a laptop", "Freelancers and creators"],
-            ["child.webp", "A child laughing while using a tablet", "Parents buying for school"],
-          ].map(([file, alt, caption], i) => (
-            <Reveal key={file} delay={i * 90}>
-              <figure className="group relative h-56 overflow-hidden rounded-3xl bg-brand-sand">
-                <Image src={`/images/${file}`} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-brand-indigo-dark/80 px-3 py-2 text-sm font-bold text-white">
-                  {caption}
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
-        <ul className="mt-8 flex flex-wrap gap-3">
-          {SECTORS.map((s) => (
-            <li key={s.label} className="rounded-full px-4 py-2 font-bold" style={{ background: s.bg, color: s.fg }}>
-              {s.label}
-            </li>
-          ))}
-        </ul>
+      <Band className="bg-brand-indigo-dark">
+        <Kicker color="#FF9760">Who it’s for</Kicker>
+        <h2 className="mt-1 mb-6 text-3xl font-extrabold text-white">Built for everyone who works.</h2>
+        <AudienceShowcase />
       </Band>
 
       {/* Eligibility CTA */}
@@ -206,76 +203,30 @@ export default async function Home() {
         </Reveal>
       </Band>
 
-      {/* Champions */}
-      <Band className="bg-brand-orange-tint">
-        <Reveal className="max-w-2xl">
-          <Kicker color="var(--color-brand-orange)">ADFP Champions</Kicker>
-          <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">
-            Become a Champion.
-          </h2>
-          <p className="mt-3 text-lg text-brand-body">
-            Help your people sign up. Earn a reward for every funded device.
-          </p>
-          <div className="mt-6">
-            <Link
-              href="/champions"
-              className="inline-block rounded-full bg-brand-orange-bright px-6 py-3 font-extrabold text-white"
-            >
-              Become a Champion →
-            </Link>
-          </div>
-        </Reveal>
-      </Band>
-
       {/* FAQ */}
       <Band>
         <Reveal className="grid gap-10 lg:grid-cols-2">
           <div>
             <Kicker>Questions</Kicker>
             <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">Questions?</h2>
-            <div className="mt-6 rounded-2xl bg-brand-teal-tint p-6">
-              <b>Talk to a person</b>
-              <p className="mt-1 text-brand-body">Mon to Sat, 8am to 6pm.</p>
-              <div className="mt-4">
-                <ButtonLink href="/help" variant="teal">
-                  Get help
-                </ButtonLink>
-              </div>
+            <div className="mt-6">
+              <ButtonLink href="/help" variant="line">Talk to a person</ButtonLink>
             </div>
           </div>
           <div>
             <FaqList limit={5} />
-            <Link href="/faq" className="mt-4 inline-block font-extrabold text-brand-indigo">
+            <Link href="/faq" className="mt-4 inline-block font-extrabold text-brand-heading">
               All questions →
             </Link>
           </div>
         </Reveal>
       </Band>
 
-      {/* Organisations */}
+      {/* Organisations and Champions */}
       <Band className="bg-brand-soft">
-        <Reveal className="grid items-center gap-8 lg:grid-cols-2">
-          <div>
-            <Kicker color="var(--color-brand-indigo)">For organisations · free to join</Kicker>
-            <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">Bring ADFP to your people.</h2>
-            <p className="mt-3 text-lg text-brand-body">
-              Register once. We agree how repayments work, then give you a sign-up code.
-            </p>
-          </div>
-          <div className="rounded-3xl border border-brand-line bg-white p-7">
-            <b className="text-lg">You get</b>
-            <ul className="mt-4 flex flex-col gap-2 text-brand-body">
-              <li>✓ Your own sign-up code</li>
-              <li>✓ Repayment by payroll or HR app</li>
-              <li>✓ Monthly sign-up reports</li>
-            </ul>
-            <div className="mt-5">
-              <ButtonLink href="/organisations" variant="indigo">
-                Register →
-              </ButtonLink>
-            </div>
-          </div>
-        </Reveal>
+        <Kicker color="var(--heading)">For organisations and Champions</Kicker>
+        <h2 className="mt-1 mb-6 text-3xl font-extrabold text-brand-ink">Bring ADFP to your people.</h2>
+        <JoinTabs />
       </Band>
     </main>
   );

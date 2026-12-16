@@ -64,7 +64,7 @@ export function CreateStaffForm() {
         </div>
       </form>
       {error && (
-        <p role="alert" className="text-sm font-bold text-brand-red">
+        <p role="alert" className="text-sm font-bold text-brand-red-ink">
           {error}
         </p>
       )}
@@ -94,7 +94,7 @@ export function DisableButton({ userId, disabled }: { userId: string; disabled: 
           router.refresh();
         })
       }
-      className="font-extrabold text-brand-indigo disabled:opacity-50"
+      className="font-extrabold text-brand-heading disabled:opacity-50"
     >
       {disabled ? "Enable" : "Disable"}
     </button>

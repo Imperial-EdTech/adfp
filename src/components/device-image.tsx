@@ -26,7 +26,7 @@ export function DeviceImage({
           className="object-contain p-4 drop-shadow-xl"
         />
       ) : (
-        <span className="flex h-full items-center justify-center text-lg font-extrabold text-brand-indigo/60">
+        <span className="flex h-full items-center justify-center text-lg font-extrabold text-brand-heading/60">
           {device.categoryLabel}
         </span>
       )}

@@ -12,7 +12,7 @@ export default function ResetPage() {
       <section className="mx-auto max-w-6xl px-5 py-12">
         <ResetForm />
         <p className="mt-6 max-w-md text-sm text-brand-muted">
-          No application on your account yet? <Link href="/help" className="font-extrabold text-brand-indigo">Contact us</Link> and we will help.
+          No application on your account yet? <Link href="/help" className="font-extrabold text-brand-heading">Contact us</Link> and we will help.
         </p>
       </section>
     </main>

@@ -51,14 +51,14 @@ export function StepPanel({
           <button
             disabled={pending}
             onClick={() => run("decline")}
-            className="rounded-full border-2 border-brand-red px-5 py-2 font-extrabold text-brand-red hover:bg-brand-red-tint disabled:opacity-50"
+            className="rounded-full border-2 border-brand-red px-5 py-2 font-extrabold text-brand-red-ink hover:bg-brand-red-tint disabled:opacity-50"
           >
             Decline
           </button>
         )}
       </div>
       {error && (
-        <p role="alert" className="text-sm font-bold text-brand-red">
+        <p role="alert" className="text-sm font-bold text-brand-red-ink">
           {error}
         </p>
       )}
@@ -94,7 +94,7 @@ export function NoteForm({ code }: { code: string }) {
         Save note
       </button>
       {error && (
-        <p role="alert" className="text-sm font-bold text-brand-red">
+        <p role="alert" className="text-sm font-bold text-brand-red-ink">
           {error}
         </p>
       )}

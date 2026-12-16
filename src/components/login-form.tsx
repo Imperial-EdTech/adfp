@@ -25,7 +25,7 @@ export function CustomerLoginForm() {
 
   return (
     // method="post": if scripts have not loaded, a submit must never put the phone number in the URL.
-    <form method="post" onSubmit={submit} className="flex max-w-md flex-col gap-4 rounded-3xl border border-brand-line bg-white p-6">
+    <form method="post" onSubmit={submit} className="flex max-w-md flex-col gap-4 rounded-3xl border border-brand-line bg-surface p-6">
       <label className="flex flex-col gap-1 text-sm font-bold">
         Application code
         <input
@@ -51,7 +51,7 @@ export function CustomerLoginForm() {
         {pending ? "Checking…" : "Log in"}
       </button>
       {error && (
-        <p role="alert" className="text-sm font-bold text-brand-red">
+        <p role="alert" className="text-sm font-bold text-brand-red-ink">
           {error}
         </p>
       )}

@@ -38,7 +38,7 @@ export default async function AdminOverviewPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
-      <h1 className="text-3xl font-extrabold text-brand-indigo">Admin overview</h1>
+      <h1 className="text-3xl font-extrabold text-brand-heading">Admin overview</h1>
       <p className="mt-2 max-w-2xl text-brand-body">Everything across ADFP in one place. Only IET administrators can see this page.</p>
 
       <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -47,7 +47,7 @@ export default async function AdminOverviewPage() {
             <dt className="text-sm text-brand-muted">{label}</dt>
             <dd className="text-3xl font-extrabold text-brand-ink">{value}</dd>
             {href && (
-              <Link href={href} className="text-sm font-extrabold text-brand-indigo">
+              <Link href={href} className="text-sm font-extrabold text-brand-heading">
                 Open →
               </Link>
             )}
@@ -67,7 +67,7 @@ export default async function AdminOverviewPage() {
               {events.map((e) => (
                 <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <span>
-                    <Link href={`/portal/applications/${e.code}`} className="font-extrabold text-brand-indigo">
+                    <Link href={`/portal/applications/${e.code}`} className="font-extrabold text-brand-heading">
                       {e.code}
                     </Link>{" "}
                     <span className="text-brand-muted">

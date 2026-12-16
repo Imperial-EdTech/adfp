@@ -42,7 +42,7 @@ export default async function ApplicationPage({ params }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
-      <Link href="/portal/applications" className="font-extrabold text-brand-indigo">
+      <Link href="/portal/applications" className="font-extrabold text-brand-heading">
         ← All applications
       </Link>
       <div className="mt-3 flex flex-wrap items-center gap-3">

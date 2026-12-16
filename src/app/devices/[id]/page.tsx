@@ -30,7 +30,7 @@ export default async function DevicePage({ params }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
-      <Link href="/devices" className="rise mb-5 inline-block text-sm font-extrabold text-brand-indigo transition hover:-translate-x-0.5">
+      <Link href="/devices" className="rise mb-5 inline-block text-sm font-extrabold text-brand-heading transition hover:-translate-x-0.5">
         ← All devices
       </Link>
       <div className="grid items-center gap-8 md:grid-cols-2">
@@ -50,7 +50,7 @@ export default async function DevicePage({ params }: Props) {
             <p className="text-sm font-bold text-brand-muted">{device.categoryLabel}</p>
             <StockBadge stock={device.price.stock} />
           </div>
-          <h1 className="text-3xl font-extrabold text-brand-indigo">{device.name}</h1>
+          <h1 className="text-3xl font-extrabold text-brand-heading">{device.name}</h1>
           <p className="mt-2 text-brand-body">{device.shortDescription}</p>
           {canApplyFor(device) && (
             <div className="mt-5">
@@ -65,7 +65,7 @@ export default async function DevicePage({ params }: Props) {
           {device.goodFor.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-2">
               {device.goodFor.map((g) => (
-                <li key={g} className="rounded-full bg-brand-lilac px-3 py-1 text-sm font-bold text-brand-indigo">
+                <li key={g} className="rounded-full bg-brand-lilac-tint px-3 py-1 text-sm font-bold text-brand-heading">
                   {g}
                 </li>
               ))}
@@ -74,7 +74,7 @@ export default async function DevicePage({ params }: Props) {
         </div>
       </div>
 
-      <Reveal as="section" className="mt-8 rounded-3xl bg-brand-lilac p-6">
+      <Reveal as="section" className="mt-8 rounded-3xl bg-brand-lilac-tint p-6">
         <div role="group" aria-labelledby="pay">
         <h2 id="pay" className="text-lg font-extrabold text-brand-ink">
           How you pay
@@ -89,9 +89,9 @@ export default async function DevicePage({ params }: Props) {
         {monthly ? (
           <dl className="mt-3 grid gap-4 sm:grid-cols-3">
             {Object.entries(monthly).map(([months, amount]) => (
-              <div key={months} className="lift rounded-2xl bg-white p-4">
+              <div key={months} className="lift rounded-2xl bg-surface p-4">
                 <dt className="text-sm text-brand-muted">Over {months} months</dt>
-                <dd className="text-xl font-extrabold text-brand-indigo">
+                <dd className="text-xl font-extrabold text-brand-heading">
                   {formatNaira(amount)}
                   <span className="text-sm font-semibold text-brand-muted"> /month</span>
                 </dd>

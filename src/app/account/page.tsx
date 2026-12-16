@@ -38,16 +38,16 @@ async function Account() {
           Signed in as <b>{account.label}</b>
         </p>
         <form action={logoutAction}>
-          <button className="rounded-full border-2 border-brand-line px-4 py-2 text-sm font-extrabold text-brand-indigo">
+          <button className="rounded-full border-2 border-brand-line px-4 py-2 text-sm font-extrabold text-brand-heading">
             Log out
           </button>
         </form>
       </div>
       {account.applications.length === 0 ? (
-        <div className="rounded-3xl border border-brand-line bg-white p-8">
+        <div className="rounded-3xl border border-brand-line bg-surface p-8">
           <h2 className="text-xl font-extrabold">No applications yet</h2>
           <p className="mt-2 text-brand-body">When you apply, your application and repayments appear here.</p>
-          <Link href="/devices" className="mt-4 inline-block font-extrabold text-brand-indigo">
+          <Link href="/devices" className="mt-4 inline-block font-extrabold text-brand-heading">
             Browse devices →
           </Link>
         </div>
@@ -59,7 +59,7 @@ async function Account() {
       ) : (
         <p className="rounded-2xl bg-brand-soft p-4 text-sm text-brand-body">
           Want to keep your applications under an email and password?{" "}
-          <Link href="/signup" className="font-extrabold text-brand-indigo">
+          <Link href="/signup" className="font-extrabold text-brand-heading">
             Create an account
           </Link>
         </p>

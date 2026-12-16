@@ -43,7 +43,7 @@ async function Body({ searchParams }: Props) {
         <SignupForm next={next ?? undefined} />
         <p className="mt-6 text-sm text-brand-muted">
           Already have an account?{" "}
-          <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-extrabold text-brand-indigo">
+          <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-extrabold text-brand-heading">
             Log in
           </Link>
         </p>

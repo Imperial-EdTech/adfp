@@ -17,11 +17,11 @@ export default function TrackPage() {
         <TrackForm />
         <p className="text-sm text-brand-muted">
           No application yet?{" "}
-          <Link href="/eligibility" className="font-extrabold text-brand-indigo">
+          <Link href="/eligibility" className="font-extrabold text-brand-heading">
             Check if you qualify
           </Link>
           . Or{" "}
-          <Link href="/login" className="font-extrabold text-brand-indigo">
+          <Link href="/login" className="font-extrabold text-brand-heading">
             log in
           </Link>{" "}
           to see all your applications.

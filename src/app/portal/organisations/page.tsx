@@ -14,11 +14,11 @@ export default async function OrganisationsAdminPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
-      <h1 className="text-3xl font-extrabold text-brand-indigo">Organisations</h1>
+      <h1 className="text-3xl font-extrabold text-brand-heading">Organisations</h1>
       <p className="mt-2 max-w-2xl text-brand-body">
         Employers, schools and groups that asked to join. Activating one gives it a sign-up code that works when people apply.
       </p>
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-line bg-white">
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-line bg-surface">
         <table className="w-full min-w-[820px] text-left text-sm">
           <thead className="bg-brand-soft text-brand-muted">
             <tr>
@@ -60,7 +60,7 @@ export default async function OrganisationsAdminPage() {
                 </td>
                 <td>{formatDate(o.createdAt)}</td>
                 <td>
-                  <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${o.status === "active" ? "bg-brand-teal-tint text-brand-teal" : o.status === "suspended" ? "bg-brand-red-tint text-brand-red" : "bg-brand-sand text-brand-ink"}`}>
+                  <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${o.status === "active" ? "bg-brand-teal-tint text-brand-teal-ink" : o.status === "suspended" ? "bg-brand-red-tint text-brand-red-ink" : "bg-brand-sand text-brand-ink"}`}>
                     {ORG_STATUS_LABELS[o.status]}
                   </span>
                 </td>

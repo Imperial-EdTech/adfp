@@ -7,7 +7,7 @@ import { linkApplicationAction, passwordLoginAction, resetPasswordAction, signUp
 const field = "rounded-xl border-2 border-brand-line px-3 py-2 font-normal";
 const labelClass = "flex flex-col gap-1 text-sm font-bold";
 const primary = "w-fit rounded-full bg-brand-indigo px-6 py-3 font-extrabold text-white transition active:scale-95 disabled:opacity-50";
-const formClass = "flex max-w-md flex-col gap-4 rounded-3xl border border-brand-line bg-white p-6";
+const formClass = "flex max-w-md flex-col gap-4 rounded-3xl border border-brand-line bg-surface p-6";
 
 type Result = { ok: true } | { ok: false; error: string; message?: string };
 
@@ -42,7 +42,7 @@ function useSubmit(action: (input: never) => Promise<Result>) {
 
 function Error({ text }: { text: string }) {
   return text ? (
-    <p role="alert" className="text-sm font-bold text-brand-red">
+    <p role="alert" className="text-sm font-bold text-brand-red-ink">
       {text}
     </p>
   ) : null;
@@ -71,7 +71,7 @@ export function SignupForm({ next }: { next?: string }) {
         <span className="text-xs font-normal text-brand-muted">At least 8 characters.</span>
       </label>
       <details className="rounded-2xl bg-brand-soft p-4">
-        <summary className="cursor-pointer text-sm font-extrabold text-brand-indigo">Already applied? Add your application</summary>
+        <summary className="cursor-pointer text-sm font-extrabold text-brand-heading">Already applied? Add your application</summary>
         <div className="mt-3 flex flex-col gap-3">
           <label className={labelClass}>
             Application code
@@ -173,7 +173,7 @@ export function LinkApplicationForm() {
           router.refresh();
         });
       }}
-      className="flex flex-col gap-3 rounded-3xl border border-brand-line bg-white p-6"
+      className="flex flex-col gap-3 rounded-3xl border border-brand-line bg-surface p-6"
     >
       <b>Add an application</b>
       <p className="text-sm text-brand-muted">Applied before you had an account? Add it with its code and phone number.</p>
@@ -190,7 +190,7 @@ export function LinkApplicationForm() {
       <button disabled={pending} className={primary}>
         {pending ? "Adding…" : "Add application"}
       </button>
-      {done && <p role="status" className="text-sm font-bold text-brand-teal">Added.</p>}
+      {done && <p role="status" className="text-sm font-bold text-brand-teal-ink">Added.</p>}
       <Error text={error} />
     </form>
   );

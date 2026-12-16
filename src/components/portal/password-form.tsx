@@ -30,7 +30,7 @@ export function PasswordForm() {
           {pending ? "Saving…" : "Change password"}
         </button>
         {message && (
-          <p role={message.ok ? "status" : "alert"} className={`text-sm font-bold ${message.ok ? "text-brand-teal" : "text-brand-red"}`}>
+          <p role={message.ok ? "status" : "alert"} className={`text-sm font-bold ${message.ok ? "text-brand-teal-ink" : "text-brand-red-ink"}`}>
             {message.text}
           </p>
         )}

@@ -77,7 +77,7 @@ export function PriceForm({ deviceId, price }: { deviceId: string; price: Price 
           {pending ? "Saving…" : "Save price"}
         </button>
         {message && (
-          <p role={message.ok ? "status" : "alert"} className={`text-sm font-bold ${message.ok ? "text-brand-teal" : "text-brand-red"}`}>
+          <p role={message.ok ? "status" : "alert"} className={`text-sm font-bold ${message.ok ? "text-brand-teal-ink" : "text-brand-red-ink"}`}>
             {message.text}
           </p>
         )}
