@@ -14,7 +14,7 @@ export default function TrackCodePage({ params }: Props) {
   return (
     <main className="flex-1">
       <PageHead kicker="Track my application" title="Track your device" />
-      <section className="mx-auto max-w-3xl px-5 py-10">
+      <section className="mx-auto max-w-6xl px-5 py-10">
         <Suspense fallback={<p className="text-brand-muted">Looking up your application…</p>}>
           <Result params={params} />
         </Suspense>

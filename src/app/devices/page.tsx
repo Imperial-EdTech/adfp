@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/page-parts";
 import { DeviceBrowser } from "@/components/device-browser";
 import { listDevices } from "@/server/services/catalogue";
 
@@ -9,10 +8,7 @@ export default async function DevicesPage() {
   const devices = await listDevices();
   return (
     <main className="flex-1">
-      <PageHead kicker="Shop" title="Devices" intro="Set up by IET before it reaches you. Pay monthly." />
-      <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-2">
-        <DeviceBrowser devices={devices} />
-      </div>
+      <DeviceBrowser devices={devices} />
     </main>
   );
 }

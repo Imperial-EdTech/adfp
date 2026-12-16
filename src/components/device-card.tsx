@@ -2,6 +2,7 @@ import Link from "next/link";
 import { type Device, type StockStatus, monthlyByPeriod } from "@/domain/device";
 import { formatNaira } from "@/domain/pricing";
 import { DeviceImage } from "@/components/device-image";
+import { HeartButton } from "@/components/heart-button";
 
 const STOCK_BADGE: Record<StockStatus, { label: string; className: string }> = {
   in_stock: { label: "In stock", className: "bg-brand-teal-tint text-brand-teal-ink" },
@@ -17,52 +18,48 @@ export function StockBadge({ stock }: { stock: StockStatus }) {
 /** Store-style product card: photo, name, price, stock and one clear action, "View device". */
 export function DeviceCard({ device }: { device: Device }) {
   const monthly = monthlyByPeriod(device);
-  const highlights = device.specs.slice(0, 3).map((s) => s.value);
   const href = `/devices/${device.id}`;
   return (
     <article className="group lift card-soft flex flex-col overflow-hidden rounded-3xl border border-brand-line bg-surface">
-      <Link href={href} aria-label={`View ${device.name}`} className="zoom-img relative block overflow-hidden">
-        <DeviceImage device={device} heightClass="h-48" />
-        <span className="absolute right-3 top-3">
-          <StockBadge stock={device.price.stock} />
-        </span>
+      <div className="relative">
+        <Link href={href} aria-label={`View ${device.name}`} className="zoom-img block overflow-hidden">
+          <DeviceImage device={device} heightClass="h-60" />
+        </Link>
         {device.flag && (
           <span
-            className="absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-extrabold text-white"
+            className="pointer-events-none absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-extrabold text-white"
             style={{ background: device.flagColor ?? "var(--color-brand-indigo)" }}
           >
             {device.flag}
           </span>
         )}
-      </Link>
-      <div className="flex flex-1 flex-col gap-1 p-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-brand-muted">{device.categoryLabel}</p>
-        <h2 className="text-lg font-extrabold text-brand-ink">
+        <HeartButton deviceId={device.id} name={device.name} className="absolute right-3 top-3" />
+      </div>
+      <div className="flex flex-1 flex-col gap-2 border-t border-brand-line p-5">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-bold uppercase tracking-wide text-brand-muted">{device.categoryLabel}</p>
+          <StockBadge stock={device.price.stock} />
+        </div>
+        <h2 className="text-xl font-extrabold text-brand-ink">
           <Link href={href}>{device.name}</Link>
         </h2>
-        {highlights.length > 0 && <p className="line-clamp-2 text-sm text-brand-body">{highlights.join(" · ")}</p>}
+        <p className="line-clamp-2 text-sm text-brand-body">{device.shortDescription}</p>
         <div className="mt-auto pt-4">
           {monthly ? (
             <>
+              <p>
+                <span className="text-3xl font-extrabold text-brand-heading">{formatNaira(monthly[24])}</span>
+                <span className="text-sm font-semibold text-brand-muted"> /month for 24 months</span>
+              </p>
               {device.price.priceNaira > 0 && (
-                <p className="flex items-baseline justify-between border-t border-brand-line pt-3 text-sm">
-                  <span className="text-brand-muted">Full price</span>
-                  <span className="font-bold text-brand-ink">
-                    {device.price.wasPriceNaira && device.price.wasPriceNaira > device.price.priceNaira && (
-                      <s className="mr-1.5 font-medium text-brand-muted">{formatNaira(device.price.wasPriceNaira)}</s>
-                    )}
-                    {formatNaira(device.price.priceNaira)}
-                  </span>
+                <p className="text-sm text-brand-muted">
+                  or{" "}
+                  {device.price.wasPriceNaira && device.price.wasPriceNaira > device.price.priceNaira && (
+                    <s className="mr-1">{formatNaira(device.price.wasPriceNaira)}</s>
+                  )}
+                  <span className="font-bold text-brand-ink">{formatNaira(device.price.priceNaira)}</span> in full
                 </p>
               )}
-              <div className="mt-2 rounded-2xl bg-brand-lilac-tint px-4 py-3">
-                <p className="text-xs font-bold uppercase tracking-wide text-brand-heading/70">Or pay monthly</p>
-                <p className="text-2xl font-extrabold text-brand-heading">
-                  {formatNaira(monthly[24])}
-                  <span className="text-sm font-semibold text-brand-muted"> /month</span>
-                </p>
-                <p className="text-xs text-brand-muted">for 24 months</p>
-              </div>
             </>
           ) : (
             <p className="text-sm font-bold text-brand-body">{device.price.availabilityNote ?? "Price coming soon"}</p>

@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
 import { EligibilityQuiz } from "@/components/eligibility-quiz";
+import { PageHead } from "@/components/page-parts";
 
 export const metadata: Metadata = { title: "Eligibility check | ADFP" };
 
 export default function EligibilityPage() {
   return (
-    <main className="flex-1 bg-brand-indigo px-5 py-12 sm:py-16">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 text-white">
-          <div>
-            <p className="text-sm font-extrabold uppercase tracking-wide text-brand-teal-bright">Eligibility check</p>
-            <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">See if you qualify.</h1>
-          </div>
-          <p className="max-w-sm text-brand-lilac">No ID or bank details. No effect on your credit.</p>
-        </div>
+    <main className="flex-1">
+      <PageHead kicker="Eligibility check" title="See if you qualify." intro="Four questions. No ID, BVN or bank details. No effect on your credit." />
+      <div className="mx-auto w-full max-w-6xl px-5 py-10">
         <EligibilityQuiz />
       </div>
     </main>

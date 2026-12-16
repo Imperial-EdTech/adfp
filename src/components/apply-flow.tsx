@@ -108,21 +108,18 @@ export function ApplyFlow({
 export function ApplyStepsBar({ current }: { current: number }) {
   return (
     <nav aria-label="Application progress" className="sticky top-16 z-30 border-b border-brand-line bg-surface/95 px-5 py-3 backdrop-blur">
-      <ol className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+      <ol className="mx-auto flex max-w-6xl gap-2 text-sm font-bold sm:gap-3">
         {STEPS.map((st, i) => (
           <li
             key={st.id}
             aria-current={i === current ? "step" : undefined}
-            className={`flex items-center gap-2 ${i === current ? "text-brand-heading" : i < current ? "text-brand-teal-ink" : "text-brand-muted"}`}
+            className={`flex-1 ${i === current ? "text-brand-heading" : i < current ? "text-brand-teal-ink" : "text-brand-muted"}`}
           >
-            <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold transition-colors ${
-                i === current ? "ring bg-brand-indigo text-white" : i < current ? "bg-brand-teal text-white" : "bg-brand-line"
-              }`}
-            >
-              {i < current ? "✓" : i + 1}
+            <span aria-hidden className={`block h-1.5 rounded-full transition-colors duration-500 ${i <= current ? "bg-brand-teal" : "bg-brand-line"}`} />
+            <span className={`mt-2 block whitespace-nowrap ${i === current ? "" : "sr-only sm:not-sr-only"}`}>
+              {i < current ? "✓ " : `${i + 1}. `}
+              {st.label}
             </span>
-            <span className={i === current ? "" : "hidden sm:inline"}>{st.label}</span>
           </li>
         ))}
       </ol>
@@ -137,9 +134,9 @@ function Summary({ chosen, q, s }: { chosen: Device[]; q: Quote | null; s: Apply
       <b className="text-base">Summary</b>
       {chosen.length === 0 && <p className="text-sm text-brand-muted">No devices yet.</p>}
       {chosen.map((d) => (
-        <div key={d.id} className="flex items-center gap-3">
-          <div className="w-20 flex-none overflow-hidden rounded-xl">
-            <DeviceImage device={d} heightClass="h-14" />
+        <div key={d.id} className="flex flex-col gap-2">
+          <div className="overflow-hidden rounded-2xl">
+            <DeviceImage device={d} heightClass={chosen.length === 1 ? "h-40" : "h-24"} />
           </div>
           <div>
             <b className="text-sm">{d.name}</b>

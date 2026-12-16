@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PARTNER_LOGOS } from "@/content/logos";
-import { BagLink } from "@/components/bag";
+import { HeaderIcons } from "@/components/header-icons";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -20,7 +20,7 @@ export function SiteHeader() {
         <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-heading">
           ADFP
         </Link>
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-x-6 text-sm font-semibold text-brand-body">
             {NAV.map((n) => (
               <li key={n.href}>
@@ -31,17 +31,12 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/account" className="hidden text-sm font-bold text-brand-heading md:inline">
-            Log in
-          </Link>
-          <span className="hidden sm:inline">
-            <BagLink />
-          </span>
+          <HeaderIcons />
           <Link
             href="/eligibility"
-            className="btn rounded-full bg-brand-red px-4 py-2 text-sm font-extrabold text-white hover:bg-brand-red-dark active:scale-95"
+            className="btn hidden rounded-full bg-brand-red px-4 py-2 text-sm font-extrabold text-white hover:bg-brand-red-dark active:scale-95 lg:inline-block"
           >
             Check eligibility
           </Link>

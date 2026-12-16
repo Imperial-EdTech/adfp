@@ -10,6 +10,7 @@ import {
   ROLE_LABELS,
 } from "@/domain/permissions";
 import { getAuthState } from "@/server/auth/session";
+import { PortalNav } from "@/components/portal/portal-nav";
 import { signOutAction } from "./actions";
 
 export const metadata: Metadata = {
@@ -41,18 +42,22 @@ async function PortalBar() {
   return (
     <div className="bg-brand-indigo-dark px-5 py-3 text-sm text-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-        <nav aria-label="Portal" className="flex flex-wrap items-center gap-5 font-bold">
-          <span className="text-brand-teal-bright">Partner portal</span>
-          <Link href="/portal">Overview</Link>
-          {canManageTeam(session.role) && <Link href="/portal/admin">Admin</Link>}
-          <Link href="/portal/applications">Applications</Link>
-          {canManageProgramme(session.role) && <Link href="/portal/devices">Devices</Link>}
-          {canReadOrganisations(session.role) && <Link href="/portal/organisations">Organisations</Link>}
-          {canReadChampionsAndInbox(session.role) && <Link href="/portal/champions">Champions</Link>}
-          {canReadChampionsAndInbox(session.role) && <Link href="/portal/inbox">Inbox</Link>}
-          {canViewRepayments(session.role) && <Link href="/portal/repayments">Repayments</Link>}
-          <Link href="/portal/reports">Reports</Link>
-          {canManageTeam(session.role) && <Link href="/portal/team">Team</Link>}
+        <nav aria-label="Portal" className="flex flex-wrap items-center gap-1 font-bold">
+          <span className="mr-3 text-brand-teal-bright">Partner portal</span>
+          <PortalNav
+            links={[
+              { href: "/portal", label: "Overview", show: true },
+              { href: "/portal/admin", label: "Admin", show: canManageTeam(session.role) },
+              { href: "/portal/applications", label: "Applications", show: true },
+              { href: "/portal/devices", label: "Devices", show: canManageProgramme(session.role) },
+              { href: "/portal/organisations", label: "Organisations", show: canReadOrganisations(session.role) },
+              { href: "/portal/champions", label: "Champions", show: canReadChampionsAndInbox(session.role) },
+              { href: "/portal/inbox", label: "Inbox", show: canReadChampionsAndInbox(session.role) },
+              { href: "/portal/repayments", label: "Repayments", show: canViewRepayments(session.role) },
+              { href: "/portal/reports", label: "Reports", show: true },
+              { href: "/portal/team", label: "Team", show: canManageTeam(session.role) },
+            ].filter((l) => l.show).map(({ href, label }) => ({ href, label }))}
+          />
         </nav>
         <div className="flex items-center gap-4">
           <Link href="/portal/account" className="hover:underline">

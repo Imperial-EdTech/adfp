@@ -31,32 +31,41 @@ export function EligibilityQuiz() {
   const qi = Math.min(question, QUESTIONS.length - 1);
   const q = QUESTIONS[qi];
   const picked = answers[q.key];
-  const pct = Math.round(((qi + (picked ? 1 : 0)) / QUESTIONS.length) * 100);
+  const answered = qi + (picked ? 1 : 0);
 
   return (
-    <div className="overflow-hidden rounded-3xl bg-surface md:grid md:grid-cols-[minmax(0,420px)_1fr]">
-      <div className="relative hidden min-h-64 bg-brand-teal-tint md:block">
-        <Image src={`/images/${q.photo}.webp`} alt="" fill sizes="420px" className="object-cover" priority />
-        <p className="absolute inset-x-4 bottom-4 rounded-xl bg-brand-indigo-dark/85 p-3 text-sm text-white">{q.caption}</p>
+    <div className="card-soft overflow-hidden rounded-[2rem] border border-brand-line bg-surface md:grid md:grid-cols-[minmax(0,420px)_1fr]">
+      <div className="relative hidden min-h-[30rem] overflow-hidden bg-brand-teal-tint md:block">
+        {QUESTIONS.map((x, i) => (
+          <Image
+            key={x.key}
+            src={`/images/${x.photo}.webp`}
+            alt=""
+            fill
+            sizes="420px"
+            priority={i === 0}
+            className={`object-cover transition duration-700 motion-reduce:transition-none ${i === qi ? "scale-100 opacity-100" : "scale-110 opacity-0"}`}
+          />
+        ))}
+        <p className="absolute inset-x-4 bottom-4 rounded-2xl bg-brand-indigo p-4 font-extrabold text-white">{q.caption}</p>
       </div>
       <div className="flex flex-col gap-5 p-6 sm:p-10">
         <div>
-          <div className="flex justify-between text-sm font-extrabold text-brand-body">
-            <span>
-              Question {qi + 1} of {QUESTIONS.length}
-            </span>
-            <span>{pct}% done</span>
-          </div>
           <div
             role="progressbar"
-            aria-valuenow={pct}
+            aria-valuenow={answered}
             aria-valuemin={0}
-            aria-valuemax={100}
+            aria-valuemax={QUESTIONS.length}
             aria-label="Progress"
-            className="mt-2 h-2 overflow-hidden rounded-full bg-brand-line"
+            className="flex gap-2"
           >
-            <div className="h-2 rounded-full bg-brand-teal transition-all duration-500 ease-out" style={{ width: `${Math.max(6, pct)}%` }} />
+            {QUESTIONS.map((x, i) => (
+              <span key={x.key} className={`h-2 flex-1 rounded-full transition-colors duration-500 ${i < answered ? "bg-brand-teal" : "bg-brand-line"}`} />
+            ))}
           </div>
+          <p className="mt-3 text-sm font-extrabold uppercase tracking-wide text-brand-muted">
+            Question {qi + 1} of {QUESTIONS.length}
+          </p>
         </div>
         <div key={qi} className="rise flex flex-col gap-5">
         <h2 id="q" className="text-2xl font-extrabold text-brand-ink">

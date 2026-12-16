@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { DeviceCard } from "@/components/device-card";
+import { DeviceImage } from "@/components/device-image";
+import { PageHead } from "@/components/page-parts";
 import { Reveal } from "@/components/reveal";
 import { type Device, type DeviceCategory, monthlyByPeriod } from "@/domain/device";
 
@@ -80,7 +82,6 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
     return list;
   }, [devices, category, inStockOnly, budget, query, sort]);
 
-  const filtered = category !== "all" || budget !== "any" || inStockOnly || query.trim() !== "";
   const reset = () => {
     setQuery("");
     setCategory("all");
@@ -88,75 +89,66 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
     setInStockOnly(false);
   };
 
-  const radioRow = (checked: boolean) =>
-    `flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm font-bold transition ${
-      checked ? "bg-brand-indigo text-white" : "text-brand-ink hover:bg-brand-lilac-tint"
+  const chip = (on: boolean) =>
+    `rounded-full border-2 px-4 py-2.5 text-sm font-extrabold transition active:scale-95 ${
+      on ? "border-brand-indigo bg-brand-indigo text-white" : "border-brand-line bg-surface text-brand-body hover:border-brand-indigo"
     }`;
 
-  const filters = (
-    <div className="flex flex-col gap-6">
-      <fieldset>
-        <legend className="mb-2 text-sm font-extrabold text-brand-ink">Category</legend>
-        <div className="flex flex-col gap-1">
-          {CATEGORIES.filter((c) => c.id === "all" || counts[c.id]).map((c) => (
-            <label key={c.id} className={radioRow(category === c.id)}>
-              <input type="radio" name="category" className="sr-only" checked={category === c.id} onChange={() => setCategory(c.id)} />
-              <span>{c.label}</span>
-              <span className={`text-xs ${category === c.id ? "text-brand-lilac" : "text-brand-muted"}`}>{counts[c.id]}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="mb-2 text-sm font-extrabold text-brand-ink">Monthly budget</legend>
-        <div className="flex flex-col gap-1">
-          {BUDGETS.map((b) => (
-            <label key={b.id} className={radioRow(budget === b.id)}>
-              <input type="radio" name="budget" className="sr-only" checked={budget === b.id} onChange={() => setBudget(b.id)} />
-              <span>{b.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <label className="flex items-center gap-3 text-sm font-bold text-brand-ink">
-        <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} className="h-4 w-4 accent-[var(--color-brand-indigo)]" />
-        In stock only
-      </label>
-      {filtered && (
-        <button type="button" onClick={reset} className="w-fit text-sm font-extrabold text-brand-red-ink">
-          Clear all filters
-        </button>
-      )}
-    </div>
-  );
-
   return (
-    <div className="mt-2">
-      <div className="relative">
-        <span aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-brand-muted">⌕</span>
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search devices, e.g. laptop, 4G, teaching"
-          aria-label="Search devices"
-          className="w-full rounded-full border-2 border-brand-line bg-surface py-3 pl-10 pr-4 text-base"
-        />
-      </div>
+    <>
+      <PageHead
+        kicker="Shop"
+        title="Find your device."
+        intro="Set up by IET before it reaches you. Pay monthly."
+        aside={
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search: laptop, 4G, teaching"
+            aria-label="Search devices"
+            className="w-full rounded-full border-2 border-brand-line bg-surface px-6 py-3.5 text-base lg:w-[26rem]"
+          />
+        }
+      />
+      <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-8">
+        <div role="group" aria-label="Category" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {CATEGORIES.filter((c) => c.id === "all" || counts[c.id]).map((c) => {
+            const picture = c.id === "all" ? devices[0] : devices.find((d) => d.category === c.id);
+            const on = category === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setCategory(c.id)}
+                className={`lift rounded-3xl border-2 p-3 text-center transition ${on ? "border-brand-indigo bg-brand-indigo text-white" : "border-brand-line bg-surface text-brand-ink"}`}
+              >
+                {picture && (
+                  <span aria-hidden className="block overflow-hidden rounded-2xl bg-white">
+                    <DeviceImage device={{ ...picture, name: "", tintColor: "#ffffff" }} heightClass="h-24" />
+                  </span>
+                )}
+                <span className="mt-2 block text-sm font-extrabold">
+                  {c.label} ({counts[c.id]})
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[240px_1fr]">
-        <aside aria-label="Filters">
-          <details className="rounded-2xl border border-brand-line bg-surface p-4 lg:hidden">
-            <summary className="cursor-pointer font-extrabold text-brand-heading">
-              Filters{filtered ? " (on)" : ""}
-            </summary>
-            <div className="mt-4">{filters}</div>
-          </details>
-          <div className="sticky top-24 hidden rounded-2xl border border-brand-line bg-surface p-5 lg:block">{filters}</div>
-        </aside>
-
-        <section aria-label="Devices">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="my-6 flex flex-wrap items-center justify-between gap-4">
+          <div role="group" aria-label="Monthly budget" className="flex flex-wrap gap-2">
+            {BUDGETS.map((b) => (
+              <button key={b.id} type="button" aria-pressed={budget === b.id} onClick={() => setBudget(b.id)} className={chip(budget === b.id)}>
+                {b.label}
+              </button>
+            ))}
+            <button type="button" aria-pressed={inStockOnly} onClick={() => setInStockOnly((v) => !v)} className={chip(inStockOnly)}>
+              In stock only
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
             <p className="text-sm font-bold text-brand-body" aria-live="polite">
               {shown.length} {shown.length === 1 ? "device" : "devices"}
               {query.trim() && <> for “{query.trim()}”</>}
@@ -172,7 +164,9 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
               </select>
             </label>
           </div>
+        </div>
 
+        <section aria-label="Devices">
           {shown.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-brand-line bg-surface p-10 text-center">
               <h2 className="text-xl font-extrabold text-brand-ink">No devices match</h2>
@@ -182,7 +176,7 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
               </button>
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((d, i) => (
                 <Reveal key={d.id} delay={(i % 3) * 70}>
                   <DeviceCard device={d} />
@@ -192,6 +186,6 @@ export function DeviceBrowser({ devices }: { devices: Device[] }) {
           )}
         </section>
       </div>
-    </div>
+    </>
   );
 }

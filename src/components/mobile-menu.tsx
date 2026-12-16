@@ -6,7 +6,7 @@ import { useState } from "react";
 export function MobileMenu({ items }: { items: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -32,8 +32,8 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
               </li>
             ))}
             <li>
-              <Link href="/account" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 font-bold text-brand-heading hover:bg-brand-soft">
-                Log in
+              <Link href="/eligibility" onClick={() => setOpen(false)} className="block rounded-xl bg-brand-red px-3 py-3 text-center font-extrabold text-white">
+                Check eligibility
               </Link>
             </li>
           </ul>

@@ -19,7 +19,7 @@ export function StatusBadge({ status }: { status: ApplicationStatus }) {
   );
 }
 
-export const portalCard = "rounded-2xl border border-brand-line bg-surface p-5";
+export const portalCard = "card-soft rounded-3xl border border-brand-line bg-surface p-5";
 export const portalInput = "w-full rounded-xl border-2 border-brand-line px-3 py-2";
 export const portalButton =
   "rounded-full bg-brand-indigo px-5 py-2 font-extrabold text-white hover:bg-brand-indigo-dark disabled:opacity-50";

@@ -11,7 +11,7 @@ const PICTURES = [
   { file: "child.webp", alt: "A child using a tablet", cover: true },
 ];
 
-/** The four steps, one at a time. */
+/** The four steps, one at a time, moved through with Next. */
 export function StepTabs() {
   const [index, setIndex] = useState(0);
   const step = HOME_STEPS[index];
@@ -21,23 +21,6 @@ export function StepTabs() {
 
   return (
     <div className="mt-8">
-      <div role="group" aria-label="Steps" className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {HOME_STEPS.map((s, i) => (
-          <button
-            key={s.n}
-            type="button"
-            aria-pressed={i === index}
-            onClick={() => setIndex(i)}
-            className="rounded-2xl border-2 border-brand-line p-4 text-left text-brand-body transition hover:border-brand-indigo aria-pressed:border-brand-indigo aria-pressed:bg-brand-indigo aria-pressed:text-white"
-          >
-            <span className="block text-xs font-extrabold uppercase tracking-wide">Step {i + 1}</span>
-            <span className="mt-1 block font-extrabold">{s.title}</span>
-          </button>
-        ))}
-      </div>
-      <div aria-hidden className="my-4 h-1.5 rounded-full bg-brand-line">
-        <div className="h-full rounded-full bg-brand-teal-bright transition-all duration-500" style={{ width: `${((index + 1) / n) * 100}%` }} />
-      </div>
       <div className="grid overflow-hidden rounded-3xl border border-brand-line bg-surface md:grid-cols-2">
         <div key={step.n} className="rise flex flex-col items-start gap-4 p-7 sm:p-10" aria-live="polite">
           <span className="accent-text text-7xl font-extrabold leading-none" style={accent}>{index + 1}</span>

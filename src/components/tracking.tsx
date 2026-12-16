@@ -19,7 +19,7 @@ export function AutoRefresh({ seconds = 30 }: { seconds?: number }) {
   return null;
 }
 
-export function Timeline({
+export function StageTrack({
   status,
   delivery,
   events,
@@ -30,39 +30,37 @@ export function Timeline({
 }) {
   const steps = customerTimeline(status, delivery);
   const when = (key: string) => events.find((e) => e.status === key)?.at;
+  const current = steps.find((s) => s.state === "now") ?? steps.at(-1)!;
   return (
-    <ol className="flex flex-col">
-      {steps.map((s, i) => {
-        const at = when(s.key);
-        return (
-          <li key={s.key} className="flex gap-4" aria-current={s.state === "now" ? "step" : undefined}>
-            <div className="flex flex-col items-center">
+    <div className="flex flex-col gap-5">
+      {/* Down the page on a phone, across it on wider screens. */}
+      <ol className="flex flex-col gap-3 sm:flex-row sm:gap-2">
+        {steps.map((s, i) => {
+          const at = when(s.key);
+          return (
+            <li key={s.key} className="flex flex-1 items-start gap-3 sm:flex-col sm:gap-2" aria-current={s.state === "now" ? "step" : undefined}>
+              <span aria-hidden className={`hidden h-2 w-full rounded-full sm:block ${s.state === "todo" ? "bg-brand-line" : "bg-brand-teal"}`} />
               <span
-                className={`flex h-8 w-8 flex-none items-center justify-center rounded-full text-sm font-extrabold ${
-                  s.state === "done"
-                    ? "bg-brand-teal text-white"
-                    : s.state === "now"
-                      ? "ring bg-brand-indigo text-white"
-                      : "bg-brand-line text-brand-muted"
+                aria-hidden
+                className={`flex h-9 w-9 flex-none items-center justify-center rounded-full text-sm font-extrabold ${
+                  s.state === "done" ? "bg-brand-teal text-white" : s.state === "now" ? "ring bg-brand-indigo text-white" : "bg-brand-line text-brand-muted"
                 }`}
               >
                 {s.state === "done" ? "✓" : i + 1}
               </span>
-              {i < steps.length - 1 && <span className={`w-0.5 flex-1 ${s.state === "done" ? "bg-brand-teal" : "bg-brand-line"}`} />}
-            </div>
-            <div className="pb-6">
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <b className={s.state === "todo" ? "text-brand-muted" : "text-brand-ink"}>{s.title}</b>
-                <span className="text-xs font-bold text-brand-muted">
-                  {at ? formatDateTime(at) : s.state === "now" ? "In progress" : ""}
-                </span>
+              <div>
+                <b className={`block text-sm ${s.state === "todo" ? "text-brand-muted" : "text-brand-ink"}`}>{s.title}</b>
+                <span className="text-xs text-brand-muted">{at ? formatDateTime(at) : s.state === "now" ? "In progress" : ""}</span>
               </div>
-              <p className="text-sm text-brand-body">{s.detail}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="rounded-2xl bg-brand-soft p-5">
+        <b className="block text-brand-ink">What happens now</b>
+        <p className="text-brand-body">{current.detail}</p>
+      </div>
+    </div>
   );
 }
 
@@ -109,20 +107,23 @@ export function TrackForm() {
         const code = String(new FormData(e.currentTarget).get("code") ?? "").trim();
         if (code) router.push(`/track/${encodeURIComponent(code.toUpperCase())}`);
       }}
-      className="flex max-w-lg flex-col gap-3 rounded-3xl border border-brand-line bg-surface p-6"
+      className="flex w-full flex-col gap-1 lg:w-[28rem]"
     >
-      <label className="flex flex-col gap-1 text-sm font-bold">
+      <label htmlFor="track-code" className="text-sm font-bold text-brand-ink">
         Application code
+      </label>
+      <div className="flex gap-2">
         <input
+          id="track-code"
           name="code"
           required
           autoComplete="off"
           autoCapitalize="characters"
           placeholder="ADFP-7Q3K9X"
-          className="rounded-xl border-2 border-brand-line px-3 py-2 font-normal uppercase"
+          className="min-w-0 flex-1 rounded-full border-2 border-brand-line bg-surface px-5 py-3 font-bold uppercase tracking-wide"
         />
-      </label>
-      <button className="w-fit rounded-full bg-brand-indigo px-6 py-3 font-extrabold text-white">Track</button>
+        <button className="btn btn-indigo rounded-full bg-brand-indigo px-6 py-3 font-extrabold text-white">Track</button>
+      </div>
     </form>
   );
 }

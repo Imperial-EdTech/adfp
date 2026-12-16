@@ -15,7 +15,7 @@ const check = (name, ok, extra = "") => {
 };
 
 const pages = [
-  ["/", "Get the device you need now"],
+  ["/", "Get the device you need for"],
   ["/eligibility", "See if you qualify"],
   ["/devices", "Search devices"],
   ["/devices/aelia", "Rev Aelia"],
@@ -30,6 +30,7 @@ const pages = [
   ["/champions", "Become a Champion"],
   ["/help", "Help and contact"],
   ["/faq", "Frequently asked questions"],
+  ["/wishlist", "Your wishlist"],
   ["/privacy", "Privacy"],
   ["/terms", "Terms"],
   ["/portal/login", "Sign in"],

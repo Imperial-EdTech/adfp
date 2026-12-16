@@ -8,13 +8,8 @@ export const metadata: Metadata = { title: "Track my application | ADFP" };
 export default function TrackPage() {
   return (
     <main className="flex-1">
-      <PageHead
-        kicker="Track my application"
-        title="Track your application"
-        intro="Enter your application code."
-      />
+      <PageHead kicker="Track my application" title="Track your application" intro="Enter your application code." aside={<TrackForm />} />
       <section className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-12">
-        <TrackForm />
         <p className="text-sm text-brand-muted">
           No application yet?{" "}
           <Link href="/eligibility" className="font-extrabold text-brand-heading">

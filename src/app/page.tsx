@@ -4,10 +4,10 @@ import { Reveal } from "@/components/reveal";
 import { Carousel } from "@/components/carousel";
 import { PricePicker } from "@/components/price-picker";
 import { DeviceShowcase } from "@/components/device-showcase";
+import { PartnerStrip } from "@/components/partner-strip";
 import { StepTabs } from "@/components/step-tabs";
 import { AudienceShowcase } from "@/components/audience-showcase";
 import { JoinTabs } from "@/components/join-tabs";
-import { PARTNER_LOGOS } from "@/content/logos";
 import { monthlyByPeriod } from "@/domain/device";
 import { listDevices } from "@/server/services/catalogue";
 import Image from "next/image";
@@ -39,46 +39,28 @@ export default async function Home() {
   return (
     <main className="flex-1">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-brand-soft px-5 py-14 sm:py-24">
+      <section className="relative overflow-hidden bg-brand-soft px-5 py-8 sm:py-12">
         <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
         <div aria-hidden className="drift pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-teal-tint blur-3xl" />
         <div aria-hidden className="drift pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-brand-orange-tint blur-3xl" style={{ animationDelay: "-6s" }} />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
-          <div className="flex flex-col gap-6">
-            <span className="rise w-fit rounded-full bg-brand-teal-tint px-3 py-1 text-sm font-extrabold text-brand-teal-ink">
-              Open to working Nigerians
-            </span>
-            <h1 className="rise max-w-3xl text-4xl font-extrabold tracking-tight text-brand-heading sm:text-6xl" style={{ "--d": "80ms" } as React.CSSProperties}>
-              Get the device you need now. Pay <span className="text-brand-red-ink">small-small</span> every month.
-            </h1>
-            <p className="rise max-w-2xl text-lg text-brand-body" style={{ "--d": "160ms" } as React.CSSProperties}>
-              A phone, tablet or laptop, set up and ready to use. Pay monthly.
-            </p>
-            <div className="rise flex flex-wrap gap-3" style={{ "--d": "240ms" } as React.CSSProperties}>
+        <div className="relative mx-auto max-w-6xl">
+          <DeviceShowcase>
+            <div className="flex flex-wrap justify-center gap-3">
               <ButtonLink href="/eligibility">Check if you qualify →</ButtonLink>
               <ButtonLink href="/devices" variant="line">
-                See devices and prices
+                See all devices
               </ButtonLink>
             </div>
-          </div>
-
-          <div className="pop mx-auto w-full min-w-0 max-w-md lg:max-w-none" style={{ "--d": "200ms" } as React.CSSProperties}>
-            <DeviceShowcase />
-          </div>
+          </DeviceShowcase>
         </div>
       </section>
 
       {/* Partners */}
-      <section aria-label="Our partners" className="border-y border-brand-line px-5 py-6">
-        <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-around gap-4">
-          {PARTNER_LOGOS.map((l) => (
-            <li key={l.name}>
-              <Link href="/partners" className="flex h-16 items-center rounded-2xl bg-white px-6">
-                <Image src={`/images/${l.file}`} alt={l.name} width={l.w} height={l.h} unoptimized loading="eager" className="h-9 w-auto object-contain" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <section aria-labelledby="partners" className="border-y border-brand-line py-12">
+        <h2 id="partners" className="mb-7 px-5 text-center text-3xl font-extrabold text-brand-heading">
+          Meet the official partners.
+        </h2>
+        <PartnerStrip />
       </section>
 
       {/* How it works */}

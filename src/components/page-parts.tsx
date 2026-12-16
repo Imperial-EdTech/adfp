@@ -3,15 +3,18 @@ import Image from "next/image";
 import { FAQ, PARTNERS } from "@/content/site";
 import { PARTNER_LOGOS } from "@/content/logos";
 
-export function PageHead({ kicker, title, intro }: { kicker: string; title: string; intro?: string }) {
+export function PageHead({ kicker, title, intro, aside }: { kicker: string; title: string; intro?: string; aside?: React.ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-brand-soft px-5 py-12">
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
       <div aria-hidden className="drift pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand-teal-tint blur-3xl" />
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
+        <div>
         <p className="rise text-sm font-extrabold uppercase tracking-wide text-brand-teal-ink">{kicker}</p>
         <h1 className="rise mt-1 text-3xl font-extrabold text-brand-heading sm:text-4xl" style={{ "--d": "70ms" } as React.CSSProperties}>{title}</h1>
         {intro && <p className="rise mt-3 max-w-2xl text-lg text-brand-body" style={{ "--d": "140ms" } as React.CSSProperties}>{intro}</p>}
+        </div>
+        {aside && <div className="rise w-full lg:w-auto" style={{ "--d": "180ms" } as React.CSSProperties}>{aside}</div>}
       </div>
     </section>
   );

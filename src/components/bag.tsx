@@ -31,15 +31,6 @@ export function AddToApplicationButton({ deviceId, className = "" }: { deviceId:
   );
 }
 
-export function BagLink() {
-  const { bag } = useApply();
-  return (
-    <Link href="/apply" className="text-sm font-bold text-brand-heading" aria-label={`My application, ${bag.length} devices`}>
-      My application{bag.length > 0 && <span className="ml-1 rounded-full bg-brand-indigo px-2 py-0.5 text-xs text-white">{bag.length}</span>}
-    </Link>
-  );
-}
-
 const HIDE_ON = ["/apply", "/signup", "/login", "/portal", "/account"];
 
 /** Floating prompt on every public page once a device has been added: the way to finish the application. */

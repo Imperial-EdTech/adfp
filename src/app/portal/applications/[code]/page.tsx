@@ -2,10 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NoteForm, StepPanel } from "@/components/portal/application-actions";
 import { portalCard, StatusBadge } from "@/components/portal/ui";
-import { canAddNotes, ROLE_LABELS } from "@/domain/permissions";
+import { canAddNotes, ROLE_LABELS, STATUS_LABELS } from "@/domain/permissions";
 import { formatPhone } from "@/domain/phone";
 import { formatNaira } from "@/domain/pricing";
-import { canAdvance, canDecline, nextStep } from "@/domain/status";
+import { canAdvance, canDecline, nextStep, STATUSES } from "@/domain/status";
 import { formatDateTime } from "@/lib/format";
 import { requireStaff } from "@/server/auth/session";
 import { getApplication } from "@/server/services/portal";
@@ -50,6 +50,20 @@ export default async function ApplicationPage({ params }: Props) {
         <StatusBadge status={app.status} />
       </div>
 
+      {app.status !== "declined" && (
+        <ol aria-label="Progress" className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
+          {STATUSES.filter((s) => s !== "declined").map((s, i) => {
+            const at = STATUSES.indexOf(app.status);
+            return (
+              <li key={s} aria-current={i === at ? "step" : undefined}>
+                <span aria-hidden className={`block h-2 rounded-full ${i <= at ? "bg-brand-teal" : "bg-brand-line"}`} />
+                <b className={`mt-2 block text-xs ${i === at ? "text-brand-heading" : "text-brand-muted"}`}>{STATUS_LABELS[s]}</b>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-6">
           <section aria-labelledby="details" className={portalCard}>
@@ -59,11 +73,11 @@ export default async function ApplicationPage({ params }: Props) {
             {app.masked && (
               <p className="mt-1 text-sm text-brand-muted">Personal details are masked for {ROLE_LABELS[session.role]}.</p>
             )}
-            <dl className="mt-3 divide-y divide-brand-line">
+            <dl className="mt-3 grid gap-x-6 sm:grid-cols-2">
               {rows.map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 py-2">
-                  <dt className="text-brand-muted">{k}</dt>
-                  <dd className="text-right font-bold">{v}</dd>
+                <div key={k} className="border-b border-brand-line py-3">
+                  <dt className="text-sm text-brand-muted">{k}</dt>
+                  <dd className="break-words font-bold">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -96,7 +110,7 @@ export default async function ApplicationPage({ params }: Props) {
         </div>
 
         <div className="flex flex-col gap-6">
-          <section aria-labelledby="next" className={portalCard}>
+          <section aria-labelledby="next" className={`${portalCard} !border-2 !border-brand-teal`}>
             <h2 id="next" className="text-lg font-extrabold">
               Next step
             </h2>

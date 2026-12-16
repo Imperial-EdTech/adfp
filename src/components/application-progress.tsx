@@ -1,4 +1,4 @@
-import { Timeline } from "@/components/tracking";
+import { StageTrack } from "@/components/tracking";
 import { STATUS_LABELS } from "@/domain/permissions";
 import { formatNaira } from "@/domain/pricing";
 import { formatDate } from "@/lib/format";
@@ -10,17 +10,19 @@ export function ApplicationProgress({ app, showRepayments = false }: { app: Trac
   const delivered = app.events.find((e) => e.status === "delivered");
 
   return (
-    <article className="rise flex flex-col gap-5 rounded-3xl border border-brand-line bg-surface p-6">
+    <article className="rise card-soft flex flex-col gap-6 rounded-[2rem] border border-brand-line bg-surface p-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-sm text-brand-muted">Application</p>
           <h2 className="text-xl font-extrabold tracking-wide text-brand-ink">{app.code}</h2>
           <p className="mt-1 text-brand-body">{app.items.map((i) => i.name).join(", ")}</p>
         </div>
-        <span className="rounded-full bg-brand-lilac-tint px-3 py-1 text-sm font-extrabold text-brand-heading">
+        <span className="rounded-full bg-brand-indigo px-4 py-2 text-sm font-extrabold text-white">
           {STATUS_LABELS[app.status]}
         </span>
       </header>
+
+      <StageTrack status={app.status} delivery={app.delivery} events={app.events} />
 
       <dl className="grid gap-3 text-sm sm:grid-cols-3">
         <div>
@@ -38,8 +40,6 @@ export function ApplicationProgress({ app, showRepayments = false }: { app: Trac
           <dd className="font-extrabold">{formatDate(app.createdAt)}</dd>
         </div>
       </dl>
-
-      <Timeline status={app.status} delivery={app.delivery} events={app.events} />
 
       {showRepayments && (
         <section aria-label="Repayments">
