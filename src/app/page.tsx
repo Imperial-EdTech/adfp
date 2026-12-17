@@ -1,5 +1,5 @@
 import { Band, ButtonLink, FaqList, Kicker } from "@/components/page-parts";
-import { DeviceCard } from "@/components/device-card";
+import { DevicePanels } from "@/components/device-panels";
 import { Reveal } from "@/components/reveal";
 import { Carousel } from "@/components/carousel";
 import { PricePicker } from "@/components/price-picker";
@@ -30,7 +30,6 @@ const SUPPORT = [
 
 export default async function Home() {
   const devices = await listDevices();
-  const featured = devices.slice(0, 4);
   const priced = devices.flatMap((d) => {
     const monthly = monthlyByPeriod(d);
     return monthly ? [{ id: d.id, name: d.name, monthly }] : [];
@@ -39,13 +38,10 @@ export default async function Home() {
   return (
     <main className="flex-1">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-brand-soft px-5 py-8 sm:py-12">
-        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
-        <div aria-hidden className="drift pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-teal-tint blur-3xl" />
-        <div aria-hidden className="drift pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-brand-orange-tint blur-3xl" style={{ animationDelay: "-6s" }} />
-        <div className="relative mx-auto max-w-6xl">
+      <section className="overflow-hidden px-5 py-10 sm:py-12">
+        <div className="mx-auto max-w-6xl">
           <DeviceShowcase>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="flex flex-wrap gap-3">
               <ButtonLink href="/eligibility">Check if you qualify →</ButtonLink>
               <ButtonLink href="/devices" variant="line">
                 See all devices
@@ -55,28 +51,11 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Partners */}
-      <section aria-labelledby="partners" className="border-y border-brand-line py-12">
-        <h2 id="partners" className="mb-7 px-5 text-center text-3xl font-extrabold text-brand-heading">
-          Meet the official partners.
-        </h2>
-        <PartnerStrip />
-      </section>
-
-      {/* How it works */}
+      {/* Popular devices */}
       <Band>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-xl">
-            <Kicker>How it works</Kicker>
-            <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">
-              Four steps to your device.
-            </h2>
-          </div>
-          <Link href="/how-it-works" className="font-extrabold text-brand-heading">
-            See the details →
-          </Link>
-        </div>
-        <StepTabs />
+        <Kicker color="var(--red-ink)">Devices</Kicker>
+        <h2 className="mt-1 mb-7 text-3xl font-extrabold text-brand-ink">Popular devices.</h2>
+        <DevicePanels devices={devices} />
       </Band>
 
       {/* What comes with a device */}
@@ -98,27 +77,20 @@ export default async function Home() {
         </Reveal>
       </Band>
 
-      {/* Devices */}
+      {/* How it works */}
       <Band>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <Kicker color="var(--color-brand-red)">Devices</Kicker>
-            <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">Popular devices.</h2>
+          <div className="max-w-xl">
+            <Kicker>How it works</Kicker>
+            <h2 className="mt-1 text-3xl font-extrabold text-brand-ink">
+              Four steps to your device.
+            </h2>
           </div>
-          <Link href="/devices" className="font-extrabold text-brand-heading">
-            See all devices →
+          <Link href="/how-it-works" className="font-extrabold text-brand-heading">
+            See the details →
           </Link>
         </div>
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((d, i) => (
-            <Reveal key={d.id} delay={i * 90}>
-              <DeviceCard device={d} featured />
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-6 text-sm text-brand-muted">
-          Amounts are indicative. LOTUS Bank confirms yours.
-        </p>
+        <StepTabs />
       </Band>
 
       {/* Monthly price picker */}
@@ -165,25 +137,19 @@ export default async function Home() {
       </section>
 
       {/* Who it's for */}
-      <Band className="bg-brand-indigo-dark">
+      <Band className="bg-brand-band">
         <Kicker color="#FF9760">Who it’s for</Kicker>
         <h2 className="mt-1 mb-6 text-3xl font-extrabold text-white">Built for everyone who works.</h2>
         <AudienceShowcase />
       </Band>
 
-      {/* Eligibility CTA */}
-      <Band className="bg-brand-indigo">
-        <Reveal className="max-w-2xl text-white">
-          <Kicker color="#7FE3E4">Eligibility check</Kicker>
-          <h2 className="mt-1 text-3xl font-extrabold">See if you qualify.</h2>
-          <p className="mt-3 text-lg text-brand-lilac">
-            Four questions. No ID or bank details. No effect on your credit.
-          </p>
-          <div className="mt-6">
-            <ButtonLink href="/eligibility">Start the check →</ButtonLink>
-          </div>
-        </Reveal>
-      </Band>
+      {/* Partners */}
+      <section aria-labelledby="partners" className="border-y border-brand-line py-12">
+        <h2 id="partners" className="mb-7 px-5 text-center text-3xl font-extrabold text-brand-heading">
+          Meet the official partners.
+        </h2>
+        <PartnerStrip />
+      </section>
 
       {/* FAQ */}
       <Band>

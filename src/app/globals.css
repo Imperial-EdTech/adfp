@@ -15,6 +15,7 @@
   --color-brand-lilac: #efebff;
   /* Theme-aware colours: surfaces, text and tints. */
   --color-surface: var(--surface);
+  --color-brand-band: var(--band);
   --color-brand-ink: var(--ink);
   --color-brand-body: var(--body);
   --color-brand-muted: var(--muted);
@@ -37,23 +38,24 @@
   --page: #ffffff; --surface: #ffffff; --soft: #f6f4fb; --line: #ece9f3;
   --ink: #16112e; --body: #4e4a63; --muted: #6b6782; --heading: #22128c; --indigo: #22128c;
   --red-ink: #c8102e; --teal-ink: #0e7c7e; --orange-ink: #c2410c;
-  --lilac-tint: #efebff; --red-tint: #fde8ec; --teal-tint: #e3f6f4; --orange-tint: #ffede3; --sand: #fff1d6;
+  --lilac-tint: #efebff; --red-tint: #fde8ec; --teal-tint: #e3f6f4; --orange-tint: #ffede3; --sand: #fff1d6; --band: #16112e;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0e0c1a; --surface: #18152b; --soft: #13101f; --line: #2d2948;
-  --ink: #f3f1fb; --body: #c5c1d8; --muted: #9f9bb8; --heading: #bcb2ff; --indigo: #4330c4;
-  --red-ink: #ff7088; --teal-ink: #55d8da; --orange-ink: #ff9760;
-  --lilac-tint: #241f47; --red-tint: #3a1724; --teal-tint: #102f34; --orange-tint: #382112; --sand: #342a12;
+  /* Black page, deep navy surfaces, one blue accent. */
+  --page: #000000; --surface: #090c1b; --soft: #04050d; --line: #1a1f3d;
+  --ink: #f3f4fb; --body: #c3c7db; --muted: #8f94b0; --heading: #ffffff; --indigo: #3526b0;
+  --red-ink: #ff6b84; --teal-ink: #93a4ff; --orange-ink: #93a4ff;
+  --lilac-tint: #101736; --red-tint: #2a0f1a; --teal-tint: #0f1735; --orange-tint: #0f1735; --sand: #141a36; --band: #04050d;
 }
 
 /* Sections with their own colour pair (--tint background, --accent text) stay readable in the dark. */
 .tint-bg { background: var(--tint); }
 .accent-text { color: var(--accent); }
 .accent-bg { background: var(--accent); }
-[data-theme="dark"] .tint-bg { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
-[data-theme="dark"] .accent-text { color: color-mix(in srgb, var(--accent) 35%, white); }
+[data-theme="dark"] .tint-bg { background: #0f1735; }
+[data-theme="dark"] .accent-text { color: #93a4ff; }
 
 .theme-sun, [data-theme="dark"] .theme-moon { display: none; }
 [data-theme="dark"] .theme-sun { display: block; }
@@ -244,11 +246,30 @@ details.faq[open]::details-content { block-size: auto; }
   .partner-panel { transition: none; }
 }
 
-/* Home page device cards: rise, glow and bring the photo forward on hover. */
-.showpiece { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease; }
-.showpiece:hover { transform: translateY(-12px); border-color: var(--color-brand-teal); box-shadow: 0 30px 50px -22px rgba(34, 18, 140, 0.45); }
-.showpiece:hover .zoom-img img { transform: scale(1.12) rotate(-3deg); }
+/* ---- Home page device panels: equal at rest, the one in use widens. ---- */
+.panels { display: flex; flex-direction: column; gap: 18px; }
+.panel { position: relative; height: 300px; min-width: 0; }
+.panel-link {
+  position: absolute; inset: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--soft);
+  transition: border-color 0.3s ease;
+}
+[data-theme="dark"] .panel-link { background: linear-gradient(180deg, #101738, #05070f); }
+.panel-link:hover, .panel-link:focus-visible { border-color: #4232c9; border-radius: 28px; }
+.panel-photo {
+  position: absolute; left: 8%; top: 6%; width: 84%; height: 68%; object-fit: contain;
+  filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.28)); transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.panel-link:hover .panel-photo, .panel-link:focus-visible .panel-photo { transform: scale(1.08); }
+.panel-more { display: flex; justify-content: space-between; gap: 12px; overflow: hidden; }
+@media (min-width: 768px) {
+  .panels { flex-direction: row; height: 520px; }
+  .panel { flex: 1 1 0; height: auto; transition: flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+  .panel:hover, .panel:focus-within { flex-grow: 2.6; }
+}
+@media (min-width: 768px) and (hover: hover) {
+  .panel-more { opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.35s ease; }
+  .panel-link:hover .panel-more, .panel-link:focus-visible .panel-more { opacity: 1; transform: none; transition-delay: 0.2s; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .showpiece { transition: none; }
-  .showpiece:hover, .showpiece:hover .zoom-img img { transform: none; }
+  .panel, .panel-photo, .panel-more { transition: none; }
 }

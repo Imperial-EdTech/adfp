@@ -12,7 +12,7 @@ const DEVICES = [
 
 const PURPOSES = ["work", "business", "school", "learning"];
 
-/** The hero: devices slide through one stage, with the headline underneath. */
+/** The hero: headline on the left, devices sliding through on the right. */
 export function DeviceShowcase({ children }: { children: React.ReactNode }) {
   const [turn, setTurn] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -27,55 +27,60 @@ export function DeviceShowcase({ children }: { children: React.ReactNode }) {
   }, [playing]);
 
   return (
-    <div className="flex flex-col items-center gap-7">
-      {/* The stage stays white in both themes, so every product photo sits cleanly on it. */}
-      <div className="pop relative h-80 w-full overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-brand-indigo/20 sm:h-[34rem]">
-        {DEVICES.map((d, i) => (
-          <div
-            key={d.file}
-            aria-hidden={i !== index}
-            className={`absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${
-              i === index ? "translate-x-0 opacity-100" : i === (index + n - 1) % n ? "-translate-x-full opacity-0" : "translate-x-full opacity-0"
-            }`}
-          >
-            <div className="float absolute inset-[6%]">
-              <Image src={`/images/${d.file}`} alt={d.name} fill priority={i === 0} sizes="(min-width: 1152px) 1100px, 100vw" className="object-contain" />
-            </div>
-          </div>
-        ))}
-        <span className="absolute bottom-5 left-5 rounded-full bg-brand-indigo px-5 py-2.5 font-extrabold text-white">{DEVICES[index].kind}</span>
-        <button
-          type="button"
-          onClick={() => setPlaying((p) => !p)}
-          aria-label={playing ? "Pause the devices" : "Play the devices"}
-          className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#ece9f3] bg-white font-extrabold text-brand-indigo-dark motion-reduce:hidden"
-        >
-          <span aria-hidden>{playing ? "❚❚" : "▶"}</span>
-        </button>
+    <div className="grid items-center gap-8 lg:grid-cols-2">
+      <div className="flex min-w-0 flex-col gap-7">
+        <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-brand-heading sm:text-6xl lg:text-5xl xl:text-6xl">
+          <span className="sr-only">Get the device you need for work, business, school or learning. Pay small-small.</span>
+          <span aria-hidden>
+            Get the device you need for{" "}
+            {/* Every word sits in the same cell, so the sentence holds still while only this one swipes up. */}
+            <span className="-mb-[0.12em] inline-grid overflow-hidden pb-[0.12em] align-bottom text-brand-teal-ink">
+              {PURPOSES.map((p, i) => (
+                <span
+                  key={p}
+                  className={`col-start-1 row-start-1 text-left transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    i === word ? "translate-y-0 opacity-100" : i === (word + PURPOSES.length - 1) % PURPOSES.length ? "-translate-y-full opacity-0" : "translate-y-full opacity-0"
+                  }`}
+                >
+                  {p}.
+                </span>
+              ))}
+            </span>
+            <br />
+            Pay <span className="whitespace-nowrap text-brand-red-ink">small-small</span>.
+          </span>
+        </h1>
+        {children}
       </div>
 
-      <h1 className="text-center text-4xl font-extrabold tracking-tight text-brand-heading sm:text-6xl">
-        <span className="sr-only">Get the device you need for work, business, school or learning. Pay small-small.</span>
-        <span aria-hidden>
-          Get the device you need for{" "}
-          {/* Every word sits in the same cell, so the sentence holds still while only this one swipes up. */}
-          <span className="-mb-[0.12em] inline-grid overflow-hidden pb-[0.12em] align-bottom text-brand-teal-ink">
-            {PURPOSES.map((p, i) => (
-              <span
-                key={p}
-                className={`col-start-1 row-start-1 text-left transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                  i === word ? "translate-y-0 opacity-100" : i === (word + PURPOSES.length - 1) % PURPOSES.length ? "-translate-y-full opacity-0" : "translate-y-full opacity-0"
-                }`}
-              >
-                {p}.
-              </span>
-            ))}
-          </span>
-          <br />
-          Pay <span className="text-brand-red-ink">small-small</span>.
-        </span>
-      </h1>
-      {children}
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="pop relative h-80 w-full overflow-hidden sm:h-[27.5rem]">
+          {DEVICES.map((d, i) => (
+            <div
+              key={d.file}
+              aria-hidden={i !== index}
+              className={`absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${
+                i === index ? "translate-x-0 opacity-100" : i === (index + n - 1) % n ? "-translate-x-full opacity-0" : "translate-x-full opacity-0"
+              }`}
+            >
+              <div className="float absolute inset-[9%]">
+                <Image src={`/images/${d.file}`} alt={d.name} fill priority={i === 0} sizes="(min-width: 1024px) 550px, 100vw" className="object-contain drop-shadow-xl" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-center gap-3">
+          <span className="rounded-full border-2 border-brand-line px-5 py-2 font-extrabold text-brand-heading">{DEVICES[index].kind}</span>
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            aria-label={playing ? "Pause the devices" : "Play the devices"}
+            className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand-line bg-surface font-extrabold text-brand-heading motion-reduce:hidden"
+          >
+            <span aria-hidden>{playing ? "❚❚" : "▶"}</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

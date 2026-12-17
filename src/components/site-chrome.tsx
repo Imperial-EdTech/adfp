@@ -16,30 +16,35 @@ const NAV = [
 export function SiteHeader() {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-brand-line bg-surface/80 backdrop-blur-xl">
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-heading">
-          ADFP
-        </Link>
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-x-6 text-sm font-semibold text-brand-body">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="transition-colors hover:text-brand-heading">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <HeaderIcons />
+      {/* Store layout: logo hard left, menu in the middle, icons hard right. */}
+      <div className="relative flex items-center justify-between gap-4 px-4 py-3 sm:px-7">
+        <div className="lg:flex-1">
+          <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-heading">
+            ADFP
+          </Link>
+        </div>
+        <div className="hidden items-center gap-5 lg:flex xl:gap-7">
+          <nav aria-label="Main">
+            <ul className="flex items-center gap-x-4 text-sm font-semibold text-brand-body xl:gap-x-6">
+              {NAV.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="transition-colors hover:text-brand-heading">
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <Link
             href="/eligibility"
-            className="btn hidden rounded-full bg-brand-red px-4 py-2 text-sm font-extrabold text-white hover:bg-brand-red-dark active:scale-95 lg:inline-block"
+            className="btn whitespace-nowrap rounded-full bg-brand-red px-4 py-2 text-sm font-extrabold text-white hover:bg-brand-red-dark active:scale-95"
           >
             Check eligibility
           </Link>
+        </div>
+        <div className="flex items-center justify-end gap-2 lg:flex-1">
+          <ThemeToggle />
+          <HeaderIcons />
           <MobileMenu items={NAV} />
         </div>
       </div>
@@ -73,7 +78,7 @@ const FOOTER_COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-brand-indigo-dark px-5 py-10 text-sm text-brand-lilac">
+    <footer className="mt-auto bg-brand-band px-5 py-10 text-sm text-brand-lilac">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <div className="grid gap-8 sm:grid-cols-3">
           <div>
