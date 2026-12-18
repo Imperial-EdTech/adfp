@@ -6,8 +6,9 @@ import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
+  { href: "/", label: "Home" },
+  { href: "/devices", label: "Shop" },
   { href: "/how-it-works", label: "How it works" },
-  { href: "/devices", label: "Devices" },
   { href: "/track", label: "Track" },
   { href: "/organisations", label: "For organisations" },
   { href: "/faq", label: "FAQ" },
@@ -55,23 +56,30 @@ export function SiteHeader() {
 
 const FOOTER_COLUMNS = [
   {
-    title: "Programme",
+    title: "Quick Links",
     links: [
+      { href: "/", label: "Home" },
+      { href: "/devices", label: "Shop" },
       { href: "/how-it-works", label: "How it works" },
-      { href: "/devices", label: "Devices" },
-      { href: "/eligibility", label: "Check eligibility" },
-      { href: "/track", label: "Track my application" },
-      { href: "/partners", label: "The partners" },
+      { href: "/help", label: "Contact" },
     ],
   },
   {
-    title: "Get involved",
+    title: "Categories",
     links: [
-      { href: "/organisations", label: "For organisations" },
-      { href: "/champions", label: "Become a Champion" },
+      { href: "/devices", label: "Smartphones" },
+      { href: "/devices", label: "Laptops" },
+      { href: "/devices", label: "Tablets" },
+      { href: "/devices", label: "Mini PCs" },
+    ],
+  },
+  {
+    title: "Customer Service",
+    links: [
+      { href: "/help", label: "Help Center" },
       { href: "/faq", label: "FAQ" },
+      { href: "/track", label: "Track Application" },
       { href: "/#support", label: "Technical support" },
-      { href: "/help", label: "Help and contact" },
     ],
   },
 ];
@@ -80,8 +88,8 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto bg-brand-band px-5 py-10 text-sm text-brand-lilac">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <div className="grid gap-8 sm:grid-cols-3">
-          <div>
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="lg:col-span-2">
             <b className="text-xl text-white">ADFP</b>
             <p className="mt-1 text-xs">Affordable Devices Financing Program</p>
             <p className="mt-3 max-w-xs leading-relaxed">Quality devices. Fair monthly payments. Data from day one.</p>
@@ -91,7 +99,7 @@ export function SiteFooter() {
               <b className="text-white">{col.title}</b>
               <ul className="mt-3 flex flex-col gap-2">
                 {col.links.map((l) => (
-                  <li key={l.href}>
+                  <li key={l.label}>
                     <Link href={l.href} className="hover:text-white">
                       {l.label}
                     </Link>

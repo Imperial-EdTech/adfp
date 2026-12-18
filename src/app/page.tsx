@@ -1,9 +1,9 @@
 import { Band, ButtonLink, FaqList, Kicker } from "@/components/page-parts";
-import { DevicePanels } from "@/components/device-panels";
 import { Reveal } from "@/components/reveal";
 import { Carousel } from "@/components/carousel";
 import { PricePicker } from "@/components/price-picker";
-import { DeviceShowcase } from "@/components/device-showcase";
+import { HomeHero } from "@/components/home-hero";
+import { ProductTile } from "@/components/product-tile";
 import { PartnerStrip } from "@/components/partner-strip";
 import { StepTabs } from "@/components/step-tabs";
 import { AudienceShowcase } from "@/components/audience-showcase";
@@ -12,6 +12,37 @@ import { monthlyByPeriod } from "@/domain/device";
 import { listDevices } from "@/server/services/catalogue";
 import Image from "next/image";
 import Link from "next/link";
+
+const FEATURES = [
+  { title: "Delivery or collection", line: "To your door or a LOTUS branch", icon: "M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM17 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" },
+  { title: "Secure credit", line: "By LOTUS Bank, subject to approval", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
+  { title: "Support Mon to Sat", line: "8am to 6pm, a person replies", icon: "M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3zM20 19c0 1.5-2 2-5 2" },
+  { title: "1-year warranty", line: "Local repairs and support", icon: "M20 12a8 8 0 1 1-3-6.2M20 4v5h-5" },
+];
+
+const BRANDS = [
+  { name: "Imperial EdTech", file: "IET.png", w: 190, h: 32 },
+  { name: "Rev", file: null, w: 0, h: 0 },
+  { name: "MobiWire", file: null, w: 0, h: 0 },
+  { name: "LOTUS Bank", file: "LOTUS.svg", w: 90, h: 36 },
+  { name: "T2 Mobile", file: "T2.svg", w: 56, h: 44 },
+];
+
+function SectionHead({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <div className="mb-5 flex items-end justify-between gap-4">
+      <div>
+        <h2 className="text-2xl font-extrabold text-brand-ink">{title}</h2>
+        {sub && <p className="text-sm text-brand-muted">{sub}</p>}
+      </div>
+      {sub && (
+        <Link href="/devices" className="text-sm font-bold text-brand-heading">
+          View All →
+        </Link>
+      )}
+    </div>
+  );
+}
 
 const INCLUDED = [
   { big: "1", title: "Year warranty", line: "Local repairs and support.", fg: "#C8102E" },
@@ -35,28 +66,104 @@ export default async function Home() {
     return monthly ? [{ id: d.id, name: d.name, monthly }] : [];
   });
 
+  const popular = devices.slice(0, 4);
+  const discounted = devices.filter((d) => d.price.wasPriceNaira && d.price.wasPriceNaira > d.price.priceNaira && d.price.priceNaira > 0);
+  const deals = (discounted.length >= 2 ? discounted : devices.slice(4).length ? devices.slice(4) : devices).slice(0, 4).map((d) => {
+    const was = d.price.wasPriceNaira;
+    const pct = was && was > d.price.priceNaira ? Math.round((1 - d.price.priceNaira / was) * 100) : 0;
+    return { d, badge: pct > 0 ? { text: `-${pct}%`, color: "var(--color-brand-red)" } : undefined };
+  });
+
   return (
     <main className="flex-1">
       {/* Hero */}
-      <section className="overflow-hidden px-5 py-10 sm:py-12">
+      <div className="px-3 pt-3 sm:px-5">
         <div className="mx-auto max-w-6xl">
-          <DeviceShowcase>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/eligibility">Check if you qualify →</ButtonLink>
-              <ButtonLink href="/devices" variant="line">
-                See all devices
-              </ButtonLink>
-            </div>
-          </DeviceShowcase>
+          <HomeHero />
         </div>
+      </div>
+
+      {/* Feature strip */}
+      <section aria-label="Why ADFP" className="px-5 pt-6">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 rounded-2xl border border-brand-line bg-surface p-5 lg:grid-cols-4">
+          {FEATURES.map((f) => (
+            <li key={f.title} className="flex items-center gap-3">
+              <span aria-hidden className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-brand-lilac-tint text-brand-heading">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={f.icon} /></svg>
+              </span>
+              <span className="text-sm">
+                <b className="block text-brand-ink">{f.title}</b>
+                <span className="text-brand-muted">{f.line}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Popular devices */}
       <Band>
-        <Kicker color="var(--red-ink)">Devices</Kicker>
-        <h2 className="mt-1 mb-7 text-3xl font-extrabold text-brand-ink">Popular devices.</h2>
-        <DevicePanels devices={devices} />
+        <SectionHead title="Popular Smartphones & Devices" sub="Discover the most loved devices by our customers." />
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {popular.map((d) => (
+            <ProductTile key={d.id} device={d} />
+          ))}
+        </div>
       </Band>
+
+      {/* Offer banner */}
+      <section className="px-5">
+        <div className="relative mx-auto grid max-w-6xl items-center overflow-hidden rounded-3xl text-white md:grid-cols-[1fr_1.2fr]" style={{ background: "linear-gradient(110deg, #0b0728, #22128c 60%, #3526b0)" }}>
+          <div className="relative z-10 p-8 sm:p-12">
+            <p className="text-lg text-brand-lilac/90">Pay small-small</p>
+            <h2 className="mt-1 text-4xl font-extrabold sm:text-5xl">Up to 24 months</h2>
+            <p className="mt-2 text-lg text-brand-lilac/90">to pay, on every device</p>
+            <Link href="/devices" className="btn mt-6 inline-block rounded-full bg-white px-7 py-3 font-extrabold text-brand-heading hover:bg-brand-lilac">
+              Shop Deals →
+            </Link>
+          </div>
+          <div className="relative h-56 md:h-72">
+            {["rev-orion.webp", "phone1.webp", "rev-tablet.webp"].map((f, k) => (
+              <div key={f} className="float absolute h-full w-1/2" style={{ left: `${k * 24}%`, "--d": `${k * 400}ms` } as React.CSSProperties}>
+                <Image src={`/images/${f}`} alt="" fill sizes="30vw" className="object-contain drop-shadow-2xl" />
+              </div>
+            ))}
+          </div>
+          <p aria-hidden className="absolute right-8 top-6 hidden -rotate-6 text-2xl italic text-white/80 lg:block" style={{ fontFamily: "cursive" }}>
+            Better.<br />Faster.<br />Smarter.
+          </p>
+        </div>
+      </section>
+
+      {/* Shop by brand */}
+      <Band>
+        <SectionHead title="Shop by Brand" />
+        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+          {BRANDS.map((b) => (
+            <li key={b.name}>
+              <Link href="/devices" className="lift flex h-24 flex-col items-center justify-center gap-2 rounded-2xl border border-brand-line bg-surface p-3">
+                {b.file ? (
+                  <Image src={`/images/${b.file}`} alt="" width={b.w} height={b.h} unoptimized className="h-8 w-auto object-contain" />
+                ) : (
+                  <span className="text-xl font-extrabold tracking-tight text-brand-heading">{b.name}</span>
+                )}
+                <span className="text-xs font-semibold text-brand-body">{b.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      {/* Best deals */}
+      <section className="px-5 pb-16">
+        <div className="mx-auto max-w-6xl">
+          <SectionHead title="Best Deals" sub="Top offers. Limited time only." />
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {deals.map(({ d, badge }) => (
+              <ProductTile key={d.id} device={d} badge={badge} />
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* What comes with a device */}
       <Band className="overflow-hidden bg-brand-soft">
@@ -176,6 +283,25 @@ export default async function Home() {
         <h2 className="mt-1 mb-6 text-3xl font-extrabold text-brand-ink">Bring ADFP to your people.</h2>
         <JoinTabs />
       </Band>
+
+      {/* Stay connected */}
+      <section className="px-5 pb-12">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 overflow-hidden rounded-3xl p-8 text-white sm:p-10 md:grid-cols-2" style={{ background: "linear-gradient(110deg, #0b0728, #16112e 55%, #22128c)" }}>
+          <div>
+            <h2 className="text-2xl font-extrabold">Stay Connected</h2>
+            <p className="mt-1 text-sm text-brand-lilac/80">Get the latest updates, offers and new arrivals.</p>
+            <form action="/signup" method="get" className="mt-5 flex max-w-md items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 pl-5">
+              <label htmlFor="stay-email" className="sr-only">Email address</label>
+              <input id="stay-email" name="email" type="email" required placeholder="Your email address" className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none" />
+              <button type="submit" aria-label="Sign up" className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-brand-red font-extrabold hover:bg-brand-red-dark">→</button>
+            </form>
+          </div>
+          <div className="relative hidden h-40 md:block">
+            <Image src="/images/phone1.webp" alt="" fill sizes="30vw" className="object-contain drop-shadow-2xl" />
+            <p aria-hidden className="absolute right-2 top-2 -rotate-6 text-2xl italic text-white/80" style={{ fontFamily: "cursive" }}>Your Next Device<br />Awaits</p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { toggleDevice, useApply } from "@/lib/apply-store";
 
-export function AddToApplicationButton({ deviceId, className = "" }: { deviceId: string; className?: string }) {
+export function AddToApplicationButton({ deviceId, className = "", fill = false }: { deviceId: string; className?: string; fill?: boolean }) {
   const { bag } = useApply();
   const on = bag.includes(deviceId);
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className={`flex flex-wrap items-center gap-3 ${fill ? "[&>button]:w-full" : ""}`}>
       <button
         type="button"
         aria-pressed={on}
